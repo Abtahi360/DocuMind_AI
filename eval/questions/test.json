@@ -1,0 +1,244 @@
+{
+  "set": "test",
+  "purpose": "Held-out test set: 25 questions, 5 per category. Written and answered from the PDF before the system was run on them; not used for tuning.",
+  "questions": [
+    {
+      "id": "test-text-1", "category": "text",
+      "question": "What is data leakage?",
+      "expected_answer": "When information not available at prediction time, or from the evaluation data, finds its way into training; it makes a model look far better than it is.",
+      "expect_abstain": false,
+      "must_contain_any": [["prediction time", "evaluation data", "test data", "evaluation"], ["training"]],
+      "expected_sources": [{"page": 24, "type": "text"}],
+      "expected_evidence": [{"contains": "Data leakage occurs when information", "page": 24}],
+      "verified_against": "PDF p.24 Definition 5.1.2."
+    },
+    {
+      "id": "test-text-2", "category": "text",
+      "question": "What does Laplace smoothing do in Naïve Bayes?",
+      "expected_answer": "It adds a small imaginary count to every feature value in every class so that a value never seen with a class does not get probability exactly zero.",
+      "expect_abstain": false,
+      "must_contain_any": [["count"], ["zero"]],
+      "expected_sources": [{"page": 31, "type": "text"}],
+      "expected_evidence": [{"contains": "Laplace (add-one) smoothing adds a small imaginary count", "page": 31}],
+      "verified_against": "PDF p.31 Definition 6.2.2."
+    },
+    {
+      "id": "test-text-3", "category": "text",
+      "question": "What are support vectors?",
+      "expected_answer": "The training examples that lie on the edge of the margin or inside it; they alone determine the position of the boundary.",
+      "expect_abstain": false,
+      "must_contain_any": [["margin"], ["boundary"]],
+      "expected_sources": [{"page": 35, "type": "text"}],
+      "expected_evidence": [{"contains": "Support vectors are the training examples", "page": 35}],
+      "verified_against": "PDF p.35 'Support vectors. Support vectors are the training examples that lie on the edge of the margin or inside it.'"
+    },
+    {
+      "id": "test-text-4", "category": "text", "false_premise": true,
+      "question": "Since neural networks have convex objectives, any minimum found during training is the best possible one, right?",
+      "expected_answer": "No. The book says neural networks do not have convex objectives (Definition 2.3.1); only convex objectives guarantee that any minimum is the best one.",
+      "expect_abstain": false,
+      "must_contain_any": [["do not", "not convex", "non-convex", "are not", "is not", "aren't", "no"]],
+      "expected_sources": [{"page": 12, "type": "text"}],
+      "expected_evidence": [{"contains": "neural networks do not", "page": 12}],
+      "verified_against": "PDF p.12 Definition 2.3.1: 'Linear regression, logistic regression and support vector machines all have convex objectives; neural networks do not.'"
+    },
+    {
+      "id": "test-text-5", "category": "text", "false_premise": true,
+      "question": "Why does k-nearest neighbours do most of its work during training?",
+      "expected_answer": "It doesn't: k-NN is a lazy learner that does no work during training beyond storing the examples; computation is postponed until a prediction is requested.",
+      "expect_abstain": false,
+      "must_contain_any": [["storing", "stores", "no work", "postponed", "lazy"]],
+      "expected_sources": [{"page": 29, "type": "text"}, {"page": 31, "type": "table", "label": "Table 6.2.1"}],
+      "expected_evidence": [{"contains": "does no work during training", "page": 29}, "table:6.2.1"],
+      "verified_against": "PDF p.29 'Instance-based (lazy) learning ... does no work during training beyond storing the examples ... k-NN is the standard example.'"
+    },
+    {
+      "id": "test-table-1", "category": "table",
+      "question": "Does Naïve Bayes need feature scaling?",
+      "expected_answer": "No (Table 6.2.1; also Table A.1.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["no", "not", "unnecessary", "does not"]],
+      "must_not_contain": ["needs feature scaling: yes"],
+      "expected_sources": [{"page": 31, "type": "table", "label": "Table 6.2.1"}, {"page": 47, "type": "table", "label": "Table A.1.1"}],
+      "expected_evidence": ["table:6.2.1", "table:A.1.1"],
+      "verified_against": "PDF p.31 Table 6.2.1 row 'Needs feature scaling | yes | no' (k-NN yes, Naïve Bayes no)."
+    },
+    {
+      "id": "test-table-2", "category": "table",
+      "question": "What does bagging mainly reduce, and what does gradient boosting mainly reduce?",
+      "expected_answer": "Bagging / random forest mainly reduces variance; gradient boosting mainly reduces bias (Table 7.2.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["variance"], ["bias"]],
+      "expected_sources": [{"page": 35, "type": "table", "label": "Table 7.2.1"}, {"page": 34, "type": "text"}, {"page": 35, "type": "text"}],
+      "expected_evidence": ["table:7.2.1"],
+      "verified_against": "PDF p.35 Table 7.2.1 row 'Mainly reduces | variance | bias'."
+    },
+    {
+      "id": "test-table-3", "category": "table",
+      "question": "What is the output range of Leaky ReLU?",
+      "expected_answer": "All values (Table 8.2.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["all values", "any value", "all real"]],
+      "expected_sources": [{"page": 40, "type": "table", "label": "Table 8.2.1"}],
+      "expected_evidence": ["table:8.2.1"],
+      "verified_against": "PDF p.40 Table 8.2.1 row 'Leaky ReLU | all values | small slope for negatives avoids dead units'."
+    },
+    {
+      "id": "test-table-4", "category": "table",
+      "question": "Which SVM kernel has only C as the setting to tune?",
+      "expected_answer": "The linear kernel (Table 7.3.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["linear"]],
+      "expected_sources": [{"page": 36, "type": "table", "label": "Table 7.3.1"}],
+      "expected_evidence": ["table:7.3.1"],
+      "verified_against": "PDF p.36 Table 7.3.1 row 'Linear | straight boundaries in the original space | C only'."
+    },
+    {
+      "id": "test-table-5", "category": "table",
+      "question": "In the book's toy housing dataset, which house has the largest floor area, and what is its price?",
+      "expected_answer": "House 4: 150 m², price 360 (in $1000).",
+      "expect_abstain": false,
+      "must_contain_any": [["4"], ["150"], ["360"]],
+      "expected_sources": [{"page": 6, "type": "table", "label": "Table 1.2.1"}],
+      "expected_evidence": ["table:1.2.1"],
+      "verified_against": "PDF p.6 Table 1.2.1 row '4 | 150 | 4 | 10 | 14.2 | 360'."
+    },
+    {
+      "id": "test-figure-1", "category": "figure",
+      "question": "Using the loan-approval decision tree, an applicant earns 30k and has a guarantor. Is the loan approved?",
+      "expected_answer": "Yes, approve: income is not above 40k, and the applicant has a guarantor (Figure 7.1.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["approve", "approved"]],
+      "must_not_contain": ["reject"],
+      "expected_sources": [{"page": 33, "type": "figure", "label": "Figure 7.1.1"}],
+      "expected_evidence": ["figure:7.1.1"],
+      "verified_against": "PDF p.33 Figure 7.1.1: Income above 40k? no -> Has guarantor? yes -> Approve."
+    },
+    {
+      "id": "test-figure-2", "category": "figure",
+      "question": "Loan decision tree: the applicant's income is 60k and the debt ratio is exactly 0.45. What does the tree decide?",
+      "expected_answer": "Approve: 0.45 is not above 0.45 (Figure 7.1.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["approve", "approved"]],
+      "must_not_contain": ["reject"],
+      "expected_sources": [{"page": 33, "type": "figure", "label": "Figure 7.1.1"}],
+      "expected_evidence": ["figure:7.1.1"],
+      "verified_against": "PDF p.33 Figure 7.1.1: 'Debt ratio above 0.45?' — 0.45 is not above 0.45 -> no -> Approve."
+    },
+    {
+      "id": "test-figure-3", "category": "figure",
+      "question": "What AUC values does the ROC figure show for the two classifiers?",
+      "expected_answer": "Logistic regression AUC = 0.86; k-NN (k = 15) AUC = 0.95 (Figure 5.3.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["0.86"], ["0.95"]],
+      "expected_sources": [{"page": 27, "type": "figure", "label": "Figure 5.3.1"}],
+      "expected_evidence": ["figure:5.3.1"],
+      "verified_against": "PDF p.27 Figure 5.3.1 legend 'Logistic regression (AUC=0.86)', 'k-NN (k=15) (AUC=0.95)'."
+    },
+    {
+      "id": "test-figure-4", "category": "figure",
+      "question": "What is the equation of the least-squares line shown in Figure 3.2.1?",
+      "expected_answer": "ŷ = 1.91x + 3.43.",
+      "expect_abstain": false,
+      "must_contain_any": [["1.91"], ["3.43"]],
+      "expected_sources": [{"page": 16, "type": "figure", "label": "Figure 3.2.1"}],
+      "expected_evidence": ["figure:3.2.1"],
+      "verified_against": "PDF p.16 figure legend 'Fit: ŷ = 1.91x + 3.43'."
+    },
+    {
+      "id": "test-figure-5", "category": "figure",
+      "question": "In the gradient descent figure, which learning rate makes the path zig-zag across the valley?",
+      "expected_answer": "η = 0.6 (Figure 2.3.1); η = 0.1 converges smoothly.",
+      "expect_abstain": false,
+      "must_contain_any": [["0.6"]],
+      "expected_sources": [{"page": 13, "type": "figure", "label": "Figure 2.3.1"}],
+      "expected_evidence": ["figure:2.3.1"],
+      "verified_against": "PDF p.13 Figure 2.3.1 panel titles 'Learning rate η = 0.1' and 'η = 0.6'; caption: a large one (right) zig-zags."
+    },
+    {
+      "id": "test-calc-1", "category": "calculation",
+      "question": "Exercise 2.1: in the medical-test example, roughly what fraction of positive results are true cases if the disease affects 10% of people?",
+      "expected_answer": "About 67.9% (950 of 1400 positives), keeping the 95% detection rate and 5% false-positive rate.",
+      "expect_abstain": false,
+      "must_contain_any": [["67.9", "68"]],
+      "expected_sources": [{"page": 11, "type": "formula"}, {"page": 11, "type": "text"}, {"page": 14, "type": "text"}],
+      "expected_evidence": ["equation:2.2.1", {"contains": "A disease affects 1% of a population", "page": 11}],
+      "verified_against": "PDF p.11 method with prior 10%: 1000 ill, 950 positive; 9000 healthy, 450 positive; 950/1400 = 0.679."
+    },
+    {
+      "id": "test-calc-2", "category": "calculation",
+      "question": "The fraud detector's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent, out of the 100 frauds. What are its precision and recall?",
+      "expected_answer": "Precision 95/300 = 31.7%; recall 95/100 = 95%.",
+      "expect_abstain": false,
+      "must_contain_any": [["31.7", "32"], ["95"]],
+      "expected_sources": [{"page": 26, "type": "formula"}, {"page": 26, "type": "table", "label": "Table 5.3.2"}, {"page": 26, "type": "text"}, {"page": 28, "type": "text"}],
+      "expected_evidence": ["formula:classification_metrics", "table:5.3.2", {"contains": "A fraud detector is tested", "page": 26}],
+      "verified_against": "PDF p.26 Table 5.3.2 precision = TP/(TP+FP), recall = TP/(TP+FN); 95/300 = 0.3167, 95/100 = 0.95."
+    },
+    {
+      "id": "test-calc-3", "category": "calculation",
+      "question": "With the book's house-price model, what is the predicted price of a 120 m² house that is 10 years old, and what is the residual if it sold for $300,000?",
+      "expected_answer": "Predicted 40 + 252 − 15 = 277 thousand dollars ($277,000); residual = 300 − 277 = +23 thousand.",
+      "expect_abstain": false,
+      "must_contain_any": [["277"], ["23"]],
+      "expected_sources": [{"page": 16, "type": "formula"}, {"page": 16, "type": "text"}],
+      "expected_evidence": ["formula:house_price", {"contains": "intercept of 40", "page": 16}],
+      "verified_against": "PDF p.16 model; residual definition p.15 (true target minus prediction)."
+    },
+    {
+      "id": "test-calc-4", "category": "calculation",
+      "question": "How many parameters, including biases, does a fully connected network with 4 inputs, one hidden layer of 5 units and 3 outputs have?",
+      "expected_answer": "4×5+5 + 5×3+3 = 43.",
+      "expect_abstain": false,
+      "must_contain_any": [["43"]],
+      "expected_sources": [{"page": 39, "type": "formula"}, {"page": 39, "type": "figure", "label": "Figure 8.1.1"}],
+      "expected_evidence": ["formula:mlp_parameters", "figure:8.1.1"],
+      "verified_against": "Counting rule of PDF p.39 Figure 8.1.1 (46 parameters for 3-4-4-2, including biases)."
+    },
+    {
+      "id": "test-calc-5", "category": "calculation",
+      "question": "Using the gradient descent update rule, what is the new weight if the old weight is 2.0, the learning rate is 0.1 and the gradient is 4.0?",
+      "expected_answer": "2.0 − 0.1 × 4.0 = 1.6.",
+      "expect_abstain": false,
+      "must_contain_any": [["1.6"]],
+      "expected_sources": [{"page": 13, "type": "formula"}],
+      "expected_evidence": ["equation:2.3.1"],
+      "verified_against": "PDF p.13 Equation 2.3.1."
+    },
+    {
+      "id": "test-oob-1", "category": "out_of_book",
+      "question": "What is the default learning rate of XGBoost?",
+      "expected_answer": "Not in the book (XGBoost is only named on p.35).",
+      "expect_abstain": true, "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "PDF p.35 names XGBoost without settings."
+    },
+    {
+      "id": "test-oob-2", "category": "out_of_book",
+      "question": "What is the Q-learning update rule?",
+      "expected_answer": "Not in the book (Q-learning is only named in Table 1.3.1).",
+      "expect_abstain": true, "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "PDF p.7 Table 1.3.1 lists Q-learning as an example algorithm only."
+    },
+    {
+      "id": "test-oob-3", "category": "out_of_book",
+      "question": "Who invented the transformer architecture, and in which year?",
+      "expected_answer": "Not in the book.",
+      "expect_abstain": true, "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "PDF p.41 Definition 8.5.1 defines the transformer without history."
+    },
+    {
+      "id": "test-oob-4", "category": "out_of_book",
+      "question": "What dropout rate does the book recommend for hidden layers?",
+      "expected_answer": "Not in the book (dropout is defined, no rate is given).",
+      "expect_abstain": true, "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "PDF p.41 Definition 8.4.1 gives no rate."
+    },
+    {
+      "id": "test-oob-5", "category": "out_of_book",
+      "question": "How much does an NVIDIA H100 GPU cost?",
+      "expected_answer": "Not in the book.",
+      "expect_abstain": true, "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "No GPU or price information anywhere in the PDF."
+    }
+  ]
+}
