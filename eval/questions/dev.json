@@ -1,0 +1,54 @@
+{
+  "set": "dev",
+  "purpose": "Used while developing prompts and retrieval. Not used to report final results. No overlap with test.json or benchmarks.json.",
+  "questions": [
+    {
+      "id": "dev-text-1", "category": "text",
+      "question": "What is the difference between a parameter and a hyperparameter?",
+      "expected_answer": "A parameter is learned automatically from the training data (e.g. weights); a hyperparameter is chosen by the practitioner before training and controls the learning process or flexibility.",
+      "expect_abstain": false,
+      "must_contain_any": [["learned", "learnt"], ["before training", "practitioner"]],
+      "expected_sources": [{"page": 8, "type": "text"}],
+      "expected_evidence": [{"contains": "A parameter is an internal setting of a model", "page": 8}, {"contains": "A hyperparameter is a setting chosen by the practitioner", "page": 8}],
+      "verified_against": "PDF p.8: 'Parameter. A parameter is an internal setting of a model whose value is learned automatically from the training data' and Definition 1.6.1 'chosen by the practitioner before training begins'."
+    },
+    {
+      "id": "dev-table-1", "category": "table",
+      "question": "Which optimisation method does the book list as standard for neural networks?",
+      "expected_answer": "Mini-batch SGD (Table 2.3.1).",
+      "expect_abstain": false,
+      "must_contain_any": [["mini-batch", "mini batch"]],
+      "expected_sources": [{"page": 13, "type": "table", "label": "Table 2.3.1"}, {"page": 13, "type": "text"}],
+      "expected_evidence": ["table:2.3.1"],
+      "verified_against": "PDF p.13 Table 2.3.1 row 'Mini-batch SGD | small batch | balanced | standard for neural networks'."
+    },
+    {
+      "id": "dev-figure-1", "category": "figure",
+      "question": "In Figure 3.3.1, which polynomial degree gives a good fit?",
+      "expected_answer": "Degree 3.",
+      "expect_abstain": false,
+      "must_contain_any": [["degree 3", "3"]],
+      "expected_sources": [{"page": 17, "type": "figure", "label": "Figure 3.3.1"}],
+      "expected_evidence": ["figure:3.3.1"],
+      "verified_against": "PDF p.17 figure panel title 'Degree 3 (good fit)'."
+    },
+    {
+      "id": "dev-calc-1", "category": "calculation",
+      "question": "Using the book's medical-test example, what fraction of positive results are true cases if the disease affects 2% of people, the test detects 95% of cases and wrongly signals 5% of healthy people?",
+      "expected_answer": "About 27.9% (190 of 680 positive results).",
+      "expect_abstain": false,
+      "must_contain_any": [["27.9"]],
+      "expected_sources": [{"page": 11, "type": "formula"}, {"page": 11, "type": "text"}],
+      "expected_evidence": ["equation:2.2.1", {"contains": "A disease affects 1% of a population", "page": 11}],
+      "verified_against": "Method of PDF p.11 worked example: 10000 people, 200 ill, 190 positive; 9800 healthy, 490 positive; 190/680 = 0.2794."
+    },
+    {
+      "id": "dev-oob-1", "category": "out_of_book",
+      "question": "What default learning rate does the book recommend for the Adam optimiser?",
+      "expected_answer": "Not in the book (Adam is described, but no learning rate value is given).",
+      "expect_abstain": true,
+      "must_contain_any": [], "expected_sources": [], "expected_evidence": [],
+      "verified_against": "PDF p.13 mentions Adam ('robust default') without any learning-rate value."
+    }
+  ]
+}
