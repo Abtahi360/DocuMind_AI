@@ -1,0 +1,134 @@
+{
+  "description": "Formulas and numeric models that the book states (book_explicit = true) or that follow directly from its statements (book_explicit = false, with the derivation). Each one with an evaluator is computed in Python by app/calculators.py; none is evaluated by the LLM. verify_snippets must occur in the PDF page text; this is checked at build time. Softmax is described in words on PDF p.21-22 but its formula is not printed, so there is no softmax calculator.",
+  "formulas": [
+    {
+      "id": "equation:2.2.1", "label": "Equation 2.2.1", "title": "Bayes' theorem (medical-test method)", "page": 11, "section": "2.2 Probability and Uncertainty",
+      "original": "P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis) / P(evidence)",
+      "display": "P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis) / P(evidence)",
+      "book_explicit": true,
+      "evaluator": "bayes_test",
+      "inputs": [
+        {"name": "prevalence", "unit": "probability or %", "required": true},
+        {"name": "sensitivity", "unit": "probability or %", "required": true},
+        {"name": "false_positive_rate", "unit": "probability or %", "required": true},
+        {"name": "population", "unit": "people", "required": false}
+      ],
+      "verify_snippets": ["(2.2.1)", "P(evidence)", "about 16% are true cases"],
+      "links": [{"worked_example": "A medical test"}, {"exercise": "2.1"}],
+      "chunk_text": "Equation (2.2.1), Bayes' theorem: P(hypothesis | evidence) = P(evidence | hypothesis) × P(hypothesis) / P(evidence). The posterior is proportional to the likelihood multiplied by the prior. The book applies it in the worked example 'A medical test': a disease affects 1% of people, the test detects 95% of cases and wrongly signals 5% of healthy people; out of 10000 people about 100 are ill and 95 test positive, about 495 of the 9900 healthy people also test positive, so only 95 of the 590 positive results (about 16%) are true cases."
+    },
+    {
+      "id": "equation:2.3.1", "label": "Equation 2.3.1", "title": "Gradient-descent update", "page": 13, "section": "2.3 Optimisation",
+      "original": "new weights = old weights − learning rate × gradient",
+      "display": "new weights = old weights − learning rate × gradient",
+      "book_explicit": true,
+      "evaluator": "gradient_descent_step",
+      "inputs": [
+        {"name": "old_weight", "unit": "", "required": true},
+        {"name": "learning_rate", "unit": "", "required": true},
+        {"name": "gradient", "unit": "", "required": true}
+      ],
+      "verify_snippets": ["(2.3.1)", "new weights = old weights"],
+      "links": [{"figure": "2.3.1"}],
+      "chunk_text": "Equation (2.3.1), gradient descent update: new weights = old weights − learning rate × gradient. Gradient descent minimises an objective by repeatedly taking a small step in the direction opposite to the gradient; the learning rate sets the size of each step."
+    },
+    {
+      "id": "equation:3.1.1", "label": "Equation 3.1.1", "title": "Linear model with one feature", "page": 15, "section": "3.1 The Linear Model",
+      "original": "predicted value = intercept + weight × feature",
+      "display": "predicted value = intercept + weight × feature",
+      "book_explicit": true,
+      "evaluator": "single_feature_linear",
+      "inputs": [
+        {"name": "intercept", "unit": "", "required": true},
+        {"name": "weight", "unit": "", "required": true},
+        {"name": "feature", "unit": "", "required": true}
+      ],
+      "verify_snippets": ["(3.1.1)", "predicted value = intercept + weight × feature"],
+      "links": [{"worked_example": "Reading a fitted model"}],
+      "chunk_text": "Equation (3.1.1), linear model for a single feature: predicted value = intercept + weight × feature. With several features each feature is multiplied by its own weight and the products are added to the intercept."
+    },
+    {
+      "id": "formula:house_price", "label": "", "title": "House-price model from the worked example 'Reading a fitted model'", "page": 16, "section": "3.2 Fitting by Least Squares",
+      "original": "predicted price (thousands of dollars) = 40 + 2.1 × area (m²) − 1.5 × age (years)",
+      "book_explicit": true,
+      "evaluator": "linear_model",
+      "inputs": [
+        {"name": "area_m2", "unit": "m²", "required": true},
+        {"name": "age_years", "unit": "years", "required": true},
+        {"name": "actual_price_thousands", "unit": "thousands of dollars (optional, for the residual)", "required": false}
+      ],
+      "parameters": {
+        "intercept": 40,
+        "features": [
+          {"name": "area_m2", "symbol": "area", "weight": 2.1, "aliases": ["area", "size", "area_sqm", "floor_area"], "minimum": 0, "maximum": 100000},
+          {"name": "age_years", "symbol": "age", "weight": -1.5, "aliases": ["age", "house_age", "years"], "minimum": 0, "maximum": 1000}
+        ],
+        "output_name": "price",
+        "output_unit": "thousand dollars",
+        "output_scale": 1000,
+        "actual_aliases": ["actual_price", "sold_for", "sale_price", "actual"]
+      },
+      "verify_snippets": ["intercept of 40", "weight of 2.1 on area", "1.5 on age", "the residual is +15"],
+      "links": [{"worked_example": "Reading a fitted model"}, {"exercise": "3.1"}, {"equation": "3.1.1"}],
+      "chunk_text": "House-price linear model (worked example 'Reading a fitted model'): price in thousands of dollars = 40 + 2.1 × area in square metres − 1.5 × age in years (intercept 40, weight 2.1 on area, weight −1.5 on age). A 100 m² house aged 20 years is predicted at 40 + 210 − 30 = 220 thousand dollars; each extra square metre adds about $2,100 and each additional year of age subtracts about $1,500; if the house sold for 235 the residual is +15. Exercise 3.1 asks to use this house-price model for a 70 m² house aged 5 years."
+    },
+    {
+      "id": "equation:4.1.1", "label": "Equation 4.1.1", "title": "Sigmoid function", "page": 20, "section": "4.1 Logistic Regression",
+      "original": "sigmoid(z) = 1 / (1 + e^(−z))",
+      "display": "sigmoid(z) = 1 / (1 + e^(−z))",
+      "book_explicit": true,
+      "evaluator": "sigmoid",
+      "inputs": [{"name": "z", "unit": "score (log-odds)", "required": true}],
+      "verify_snippets": ["(4.1.1)", "sigmoid(z)"],
+      "links": [{"figure": "4.1.1"}],
+      "chunk_text": "Equation (4.1.1), the sigmoid (logistic) function: sigmoid(z) = 1 / (1 + e^(−z)). It converts any real number into a value strictly between 0 and 1; large positive scores map close to 1, large negative scores close to 0, and a score of zero maps to exactly one half. Logistic regression passes its weighted sum through the sigmoid to obtain the probability of the positive class."
+    },
+    {
+      "id": "formula:odds_multiplier", "label": "", "title": "Odds multiplier of a logistic-regression weight", "page": 21, "section": "4.2 Training a Classifier",
+      "original": "odds multiplier = e^(weight × increase in the feature)",
+      "book_explicit": false,
+      "derivation": "p.20: the weighted score is exactly the log-odds and the log-odds is the natural logarithm of the odds; p.21: raising a feature by one unit adds its weight to the log-odds. Therefore the odds are multiplied by e^weight per unit. Check against the book: e^0.4 ≈ 1.49 ('about 1.5'), e^−0.7 ≈ 0.50 ('halve'), e^0.7 ≈ 2.01 (Exercise 4.3, 'about 2').",
+      "evaluator": "odds_multiplier",
+      "inputs": [
+        {"name": "weight", "unit": "", "required": true},
+        {"name": "feature_increase", "unit": "units (default 1)", "required": false}
+      ],
+      "verify_snippets": ["adds its weight to the log-odds", {"page": 20, "text": "natural logarithm of the odds"}, "multiplies the odds by about 1.5"],
+      "links": [{"worked_example": "Interpreting a credit model"}, {"exercise": "4.3"}],
+      "chunk_text": "Odds multiplier in logistic regression (derived from p.20-21): the weighted score is the log-odds (natural logarithm of the odds), and raising a feature by one unit adds its weight to the log-odds, so the odds are multiplied by e^weight. Worked example 'Interpreting a credit model': a weight of 0.4 on the number of late payments multiplies the odds of default by about 1.5; a weight of −0.7 halves the odds for each additional year."
+    },
+    {
+      "id": "formula:classification_metrics", "label": "", "title": "Classification measures from confusion-matrix counts", "page": 26, "section": "5.3 Measuring Classification Performance",
+      "original": "accuracy = (TP + TN) / all; precision = TP / (TP + FP); recall = TP / (TP + FN); specificity = TN / (TN + FP); F1 = harmonic mean of precision and recall",
+      "book_explicit": true,
+      "derivation": "Table 5.3.2 gives the formulas. F1 is stated as the harmonic mean of precision and recall; the explicit form 2PR/(P+R) is the standard harmonic mean of two numbers and reproduces the book's 'F1 is about 73%' (P = 2/3, R = 0.8).",
+      "evaluator": "classification_metrics",
+      "inputs": [
+        {"name": "true_positives", "unit": "count", "required": true},
+        {"name": "false_positives", "unit": "count (or give flagged)", "required": false},
+        {"name": "flagged", "unit": "count of cases flagged positive", "required": false},
+        {"name": "false_negatives", "unit": "count (or give actual_positives)", "required": false},
+        {"name": "actual_positives", "unit": "count of truly positive cases", "required": false},
+        {"name": "true_negatives", "unit": "count (or give total)", "required": false},
+        {"name": "total", "unit": "count of all cases", "required": false}
+      ],
+      "verify_snippets": ["TP / (TP + FP)", "TP / (TP + FN)", "harmonic mean of precision and recall", "F1 is about 73%"],
+      "links": [{"table": "5.3.2"}, {"worked_example": "Why accuracy can mislead"}, {"exercise": "5.1"}],
+      "chunk_text": "Classification measures (Table 5.3.2): accuracy = (TP + TN) / all; precision = TP / (TP + FP); recall = TP / (TP + FN); specificity = TN / (TN + FP); F1 score = harmonic mean of precision and recall. Worked example 'Why accuracy can mislead': a fraud detector tested on 10000 transactions, 100 fraudulent, flags 120 transactions of which 80 are truly fraudulent: accuracy 99.4%, precision 67%, recall 80%, F1 about 73%."
+    },
+    {
+      "id": "formula:mlp_parameters", "label": "", "title": "Number of parameters of a fully connected network", "page": 39, "section": "8.1 From Neurons to Networks",
+      "original": "parameters = Σ over consecutive layers (units_in × units_out + units_out)",
+      "book_explicit": false,
+      "derivation": "Definition 8.1.1: each neuron computes a weighted sum of its inputs and adds a bias; Figure 8.1.1: every arrow carries its own weight, 46 parameters in all including biases for a 3-4-4-2 network. 3×4+4 + 4×4+4 + 4×2+2 = 46 reproduces the book.",
+      "evaluator": "mlp_parameter_count",
+      "inputs": [
+        {"name": "layer_0", "unit": "units in the input layer", "required": true},
+        {"name": "layer_1", "unit": "units in the next layer (add layer_2, layer_3, ... as needed)", "required": true}
+      ],
+      "verify_snippets": ["46 parameters in all, including biases"],
+      "links": [{"figure": "8.1.1"}],
+      "chunk_text": "Parameter count of a fully connected network (Figure 8.1.1 and Definition 8.1.1): every connection carries one weight and every non-input unit has one bias, so a layer of n inputs feeding m units has n × m + m parameters. The book's network with three inputs, two hidden layers of four units and two outputs has 46 parameters in all, including biases."
+    }
+  ]
+}
