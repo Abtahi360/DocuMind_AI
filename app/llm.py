@@ -1,0 +1,161 @@
+"""LLM provider adapter.
+
+The reasoning engine only depends on ``LLMProvider.decide(system, user)``, which
+returns a validated ``LLMDecision``. ``GeminiProvider`` implements it with the
+``google-genai`` SDK (structured JSON output, temperature 0). ``StaticProvider``
+is used by tests.
+
+Failure policy: at most one retry, and only for transient errors (HTTP 429/5xx,
+timeouts) or malformed output. Anything else raises ``LLMError`` and the API
+answers HTTP 503: an LLM failure is never disguised as an abstention.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+from typing import Callable, Protocol
+
+from pydantic import ValidationError
+
+from .schemas import LLMDecision, decision_from_dict
+
+log = logging.getLogger("documind.llm")
+
+
+class LLMError(RuntimeError):
+    """The LLM could not produce a valid decision."""
+
+
+class LLMProvider(Protocol):
+    name: str
+    model: str
+
+    def decide(self, system: str, user: str) -> LLMDecision: ...
+
+
+def parse_decision(raw_text: str) -> LLMDecision:
+    text = (raw_text or "").strip()
+    if text.startswith("```"):
+        text = text.strip("`")
+        if text.lower().startswith("json"):
+            text = text[4:]
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"LLM output is not JSON: {exc}") from exc
+    return decision_from_dict(data)
+
+
+class GeminiProvider:
+    name = "gemini"
+
+    def __init__(self, api_key: str, model: str, timeout_s: float = 60.0, max_retries: int = 1):
+        from google import genai
+        from google.genai import types
+
+        self._genai = genai
+        self._types = types
+        self.model = model
+        self.max_retries = max(0, int(max_retries))
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
+        self.use_schema = True
+        self.last_usage: dict | None = None
+
+    def _config(self, system: str):
+        kwargs = dict(system_instruction=system, temperature=0.0, response_mime_type="application/json")
+        if self.use_schema:
+            kwargs["response_schema"] = LLMDecision
+        return self._types.GenerateContentConfig(**kwargs)
+
+    @staticmethod
+    def _status_code(exc: Exception) -> int | None:
+        for attr in ("code", "status_code"):
+            value = getattr(exc, attr, None)
+            if isinstance(value, int):
+                return value
+        return None
+
+    def decide(self, system: str, user: str) -> LLMDecision:
+        from google.genai import errors as genai_errors
+
+        attempts = self.max_retries + 1
+        last_error: Exception | None = None
+        schema_fallback_used = False
+        attempt = 0
+        while attempt < attempts:
+            attempt += 1
+            try:
+                response = self.client.models.generate_content(model=self.model, contents=user, config=self._config(system))
+                usage = getattr(response, "usage_metadata", None)
+                if usage is not None:
+                    self.last_usage = {
+                        "prompt_tokens": getattr(usage, "prompt_token_count", None),
+                        "output_tokens": getattr(usage, "candidates_token_count", None),
+                    }
+                return parse_decision(response.text)
+            except genai_errors.APIError as exc:
+                code = self._status_code(exc)
+                last_error = exc
+                message = str(exc)
+                if code == 400 and self.use_schema and not schema_fallback_used and "schema" in message.lower():
+                    # Structured-output schema rejected: retry once with JSON mode + prompt-described schema.
+                    log.warning("Gemini rejected response_schema (%s); retrying in plain JSON mode", message[:200])
+                    self.use_schema = False
+                    schema_fallback_used = True
+                    attempt -= 1
+                    continue
+                if code is not None and (code == 429 or code >= 500) and attempt < attempts:
+                    time.sleep(2.0 * attempt)
+                    continue
+                raise LLMError(f"Gemini API error {code}: {message[:300]}") from exc
+            except (ValueError, ValidationError) as exc:  # malformed output
+                last_error = exc
+                if attempt < attempts:
+                    continue
+                raise LLMError(f"Gemini returned malformed output: {exc}") from exc
+            except Exception as exc:  # noqa: BLE001 - network/timeouts from httpx etc.
+                last_error = exc
+                if attempt < attempts:
+                    time.sleep(2.0 * attempt)
+                    continue
+                raise LLMError(f"Gemini request failed: {type(exc).__name__}: {exc}") from exc
+        raise LLMError(f"Gemini request failed: {last_error}")
+
+
+class StaticProvider:
+    """Test double: returns decisions from a callable or a fixed queue."""
+
+    name = "static"
+    model = "static-test-double"
+
+    def __init__(self, responder: Callable[[str, str], dict | LLMDecision | Exception] | list):
+        self.responder = responder
+        self.calls: list[tuple[str, str]] = []
+
+    def decide(self, system: str, user: str) -> LLMDecision:
+        self.calls.append((system, user))
+        if callable(self.responder):
+            result = self.responder(system, user)
+        else:
+            result = self.responder.pop(0)
+        if isinstance(result, Exception):
+            raise result
+        if isinstance(result, LLMDecision):
+            return result
+        return decision_from_dict(result)
+
+
+def make_provider(settings) -> LLMProvider | None:
+    """Build the configured provider, or None when no API key is configured."""
+    if settings.llm_provider == "gemini":
+        if not settings.gemini_api_key:
+            return None
+        return GeminiProvider(
+            api_key=settings.gemini_api_key,
+            model=settings.gemini_model,
+            timeout_s=settings.llm_timeout_s,
+            max_retries=settings.llm_max_retries,
+        )
+    raise ValueError(f"Unsupported LLM_PROVIDER: {settings.llm_provider!r}")
