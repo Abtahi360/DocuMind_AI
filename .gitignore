@@ -1,0 +1,19 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Source document (copyrighted; never commit)
+*.pdf
+data/*.pdf
+
+# Generated / local-only
+outputs/
+artifacts/faiss.index
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.log
