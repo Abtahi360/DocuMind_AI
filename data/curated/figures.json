@@ -1,0 +1,221 @@
+{
+  "description": "The 18 figures of Machine_Learning_Essentials.pdf. The figures are vector drawings (no raster images). Text inside each figure was read from the PDF text layer; descriptions were written by inspecting rendered pages and are stored here so the tool runs without a vision model. facts[].explicit = true means the value is printed in the figure or caption; false means it was read approximately from the drawing. section = logical section of the figure number (a float can sit physically inside the next section). page = PDF page.",
+  "verification_method": "ingest/curated.py checks at build time that each figure's caption matches the PDF caption and that every vector_text_required string occurs in the text found inside the figure region. Results: artifacts/curation_report.json.",
+  "figures": [
+    {
+      "id": "figure:1.5.1", "label": "Figure 1.5.1", "page": 8, "section": "1.5 The Machine Learning Workflow",
+      "caption": "The iterative machine learning workflow. The test set is used only once, after all tuning is complete.",
+      "visual_type": "flow diagram",
+      "description": "Eight boxes form a loop. Top row, left to right: Define problem, Collect & clean data, Engineer features, Train model. Bottom row, right to left: Evaluate on validation set, Tune hyperparameters, Final test set check, Deploy & monitor. An arrow labelled 'new data' leads from Deploy & monitor back to Collect & clean data, so the workflow repeats.",
+      "vector_text_required": ["Define", "problem", "Collect &", "Engineer", "Train", "Evaluate on", "Tune hyper-", "Final test", "Deploy &", "new data"],
+      "facts": [
+        {"text": "Steps in order: define problem; collect and clean data; engineer features; train model; evaluate on validation set; tune hyperparameters; final test set check; deploy and monitor.", "explicit": true},
+        {"text": "New data flows from deployment back into data collection (arrow labelled 'new data').", "explicit": true},
+        {"text": "The test set is used only once, after all tuning is complete.", "explicit": true}
+      ],
+      "structured": {"type": "workflow", "steps": ["Define problem", "Collect & clean data", "Engineer features", "Train model", "Evaluate on validation set", "Tune hyperparameters", "Final test set check", "Deploy & monitor"], "loop": "new data: Deploy & monitor -> Collect & clean data"}
+    },
+    {
+      "id": "figure:2.2.1", "label": "Figure 2.2.1", "page": 12, "section": "2.2 Probability and Uncertainty",
+      "caption": "Left: Gaussian curves with different means and spreads. Right: contours of a two-dimensional Gaussian with strongly correlated features.",
+      "visual_type": "line plot and contour plot",
+      "description": "Left panel 'Univariate Gaussian densities': three bell curves over x from -6 to 6 with legend μ = 0, σ = 1 (tallest, peak about 0.4); μ = 0, σ = 2 (wider and lower); μ = 2, σ = 0.7 (narrow, shifted right). Right panel 'Bivariate Gaussian, ρ = 0.7': elliptical contours over x1 and x2 tilted along the diagonal, showing positively correlated features.",
+      "vector_text_required": ["Univariate Gaussian densities", "Bivariate Gaussian", "0.7", "x1", "x2"],
+      "facts": [
+        {"text": "Left panel curves: μ = 0, σ = 1; μ = 0, σ = 2; μ = 2, σ = 0.7.", "explicit": true},
+        {"text": "Right panel: bivariate Gaussian with correlation ρ = 0.7.", "explicit": true},
+        {"text": "The narrower the spread (smaller σ) the taller the peak; the μ = 0, σ = 1 curve peaks near 0.4.", "explicit": false}
+      ]
+    },
+    {
+      "id": "figure:2.3.1", "label": "Figure 2.3.1", "page": 13, "section": "2.3 Optimisation",
+      "caption": "Gradient descent on a long, narrow valley. A modest learning rate (left) converges smoothly to the minimum (star); a large one (right) zig-zags across the valley.",
+      "visual_type": "contour plots with optimisation paths",
+      "description": "Two contour plots of the same long, narrow valley over weights w1 and w2 (each axis -3 to 3), with the minimum marked by a star. Left, 'Learning rate η = 0.1': the path moves smoothly into the minimum. Right, 'Learning rate η = 0.6': the path zig-zags from side to side across the valley.",
+      "vector_text_required": ["Learning rate", "0.1", "0.6", "w1", "w2"],
+      "facts": [
+        {"text": "Learning rate η = 0.1 converges smoothly to the minimum.", "explicit": true},
+        {"text": "Learning rate η = 0.6 zig-zags across the valley.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:3.2.1", "label": "Figure 3.2.1", "page": 16, "section": "3.2 Fitting by Least Squares",
+      "caption": "A least-squares line fitted to 30 noisy observations. The dotted segments are residuals; the fitted line makes the sum of their squares as small as possible.",
+      "visual_type": "scatter plot with fitted line",
+      "description": "Scatter plot of 30 observations, Feature x from 0 to 10 against Target y from about 5 to 25, with a straight least-squares line labelled 'Fit: ŷ = 1.91x + 3.43'. Dotted vertical segments join each point to the line and show the residuals.",
+      "vector_text_required": ["Observations", "Fit:", "1.91", "3.43", "Feature", "Target"],
+      "facts": [
+        {"text": "Fitted line: ŷ = 1.91x + 3.43 (slope 1.91, intercept 3.43).", "explicit": true},
+        {"text": "30 noisy observations; residuals drawn as dotted vertical segments.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:3.3.1", "label": "Figure 3.3.1", "page": 17, "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "caption": "Polynomial regression of increasing degree. The dashed curve is the true underlying pattern.",
+      "visual_type": "three line plots",
+      "description": "Three panels fit polynomials to the same 15 noisy samples of a wave (x from 0 to 1, y from about -1 to 1). 'Degree 1 (underfit)': a straight line that misses the wave. 'Degree 3 (good fit)': a smooth curve close to the dashed true pattern. 'Degree 12 (overfit)': a curve that passes through every point and swings wildly between them.",
+      "vector_text_required": ["Degree 1 (underfit)", "Degree 3 (good fit)", "Degree 12 (overfit)"],
+      "facts": [
+        {"text": "Degree 1 underfits, degree 3 is a good fit, degree 12 overfits.", "explicit": true},
+        {"text": "The data are 15 noisy samples of a wave (stated in the text above the figure).", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:3.4.1", "label": "Figure 3.4.1", "page": 18, "section": "3.4 The Bias–Variance Trade-off",
+      "caption": "As complexity grows, bias falls and variance rises. Error on new data is lowest in between.",
+      "visual_type": "line plot",
+      "description": "Error (0 to 1.4) against Model complexity. The Bias² curve falls as complexity grows, the Variance curve rises, Irreducible noise is a flat line, and the Expected test error curve is U-shaped with its minimum marked 'sweet spot' at intermediate complexity. (Some labels overlap in the PDF drawing.)",
+      "vector_text_required": ["Bias", "Variance", "Irreducible noise", "Model complexity", "Error"],
+      "facts": [
+        {"text": "Bias² decreases and variance increases with model complexity.", "explicit": true},
+        {"text": "Expected test error is lowest at an intermediate complexity labelled 'sweet spot'.", "explicit": true},
+        {"text": "Irreducible noise is constant across complexity.", "explicit": false}
+      ]
+    },
+    {
+      "id": "figure:4.1.1", "label": "Figure 4.1.1", "page": 21, "section": "4.1 Logistic Regression",
+      "caption": "Left: the sigmoid function. Right: probability of class 1 predicted by logistic regression on two groups of points; the black line is the decision boundary at probability one half.",
+      "visual_type": "line plot and filled contour plot",
+      "description": "Left panel 'Sigmoid σ(z) = 1/(1 + e^−z)': an S-shaped curve rising from 0 to 1 over z from -5 to 5, equal to 0.5 at z = 0. Right panel 'Logistic regression: P(y = 1 | x)': shaded probability contours over x1 and x2 (-4 to 4) for two groups of points, with a colour bar from 0.00 to 0.90 and a straight black decision boundary where the probability is 0.5.",
+      "vector_text_required": ["Sigmoid", "Logistic regression", "0.90", "0.75", "x1", "x2"],
+      "facts": [
+        {"text": "The sigmoid maps z to (0, 1) and equals 0.5 at z = 0.", "explicit": true},
+        {"text": "The logistic-regression decision boundary is a straight line at probability 0.5.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:5.2.1", "label": "Figure 5.2.1", "page": 25, "section": "5.2 Cross-Validation",
+      "caption": "Five-fold cross-validation. Every example is used for validation exactly once.",
+      "visual_type": "grid diagram",
+      "description": "Five rows (Round 1 to Round 5), each split into five folds. In each round one different fold is the validation fold (highlighted; it moves one step to the right each round) and the other four are training folds. Each round produces a score (score 1 to score 5), and 'Cross-validation score = average of the five scores'.",
+      "vector_text_required": ["training fold", "validation fold", "Round 1", "Round 5", "score 5", "Cross-validation score = average of the five scores"],
+      "facts": [
+        {"text": "Five rounds; in round k the k-th fold is the validation fold and the other four are used for training.", "explicit": true},
+        {"text": "The cross-validation score is the average of the five round scores.", "explicit": true}
+      ],
+      "structured": {"type": "cross_validation", "folds": 5, "rounds": 5, "validation_fold_by_round": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5}, "aggregate": "average of the five scores"}
+    },
+    {
+      "id": "figure:5.3.1", "label": "Figure 5.3.1", "page": 27, "section": "5.3 Measuring Classification Performance",
+      "caption": "ROC curves for two classifiers on the same test data.",
+      "visual_type": "ROC plot",
+      "description": "True positive rate against False positive rate (both 0 to 1). Two ROC curves: Logistic regression (AUC = 0.86) and k-NN with k = 15 (AUC = 0.95), which bows closer to the top-left corner; a diagonal dashed line marks Random guess.",
+      "vector_text_required": ["Logistic regression (AUC=0.86)", "k-NN (k=15) (AUC=0.95)", "Random guess", "False positive rate"],
+      "facts": [
+        {"text": "Logistic regression AUC = 0.86.", "explicit": true},
+        {"text": "k-NN (k = 15) AUC = 0.95, the better of the two classifiers.", "explicit": true},
+        {"text": "The diagonal line is random guessing (AUC 0.5).", "explicit": true}
+      ],
+      "structured": {"type": "roc", "series": [{"name": "Logistic regression", "auc": 0.86}, {"name": "k-NN (k=15)", "auc": 0.95}, {"name": "Random guess", "auc": 0.5}]}
+    },
+    {
+      "id": "figure:5.5.1", "label": "Figure 5.5.1", "page": 27, "section": "5.5 Diagnosing Problems",
+      "caption": "Training and validation loss during training. The widening gap after the dashed line signals overfitting.",
+      "visual_type": "line plot",
+      "description": "Loss (0 to 1.2) against Epoch (0 to 100). Training loss keeps decreasing. Validation loss decreases at first, then levels off and starts to rise. A vertical dashed line labelled 'early stop' marks where validation loss stops improving, at about epoch 76 (measured from the drawing); after it the gap between the curves widens.",
+      "vector_text_required": ["Training loss", "Validation loss", "early stop", "Epoch", "Loss"],
+      "facts": [
+        {"text": "The early-stopping point (dashed line) is at about epoch 76.", "explicit": false},
+        {"text": "After the early-stop line the gap between training and validation loss widens, which signals overfitting.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:6.1.1", "label": "Figure 6.1.1", "page": 29, "section": "6.1 k-Nearest Neighbours",
+      "caption": "Decision regions of k-NN on two interleaved crescents. One neighbour overfits; seventy-five oversmooth.",
+      "visual_type": "three decision-region plots",
+      "description": "Three panels of k-NN decision regions for two interleaved crescent-shaped classes: k = 1 gives a jagged boundary that follows individual points (overfits); k = 15 gives a smooth boundary that follows the crescents; k = 75 gives an over-smoothed, nearly straight boundary.",
+      "vector_text_required": ["k = 1", "k = 15", "k = 75"],
+      "facts": [
+        {"text": "k = 1 overfits; k = 75 oversmooths; k = 15 lies in between.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:7.1.1", "label": "Figure 7.1.1", "page": 33, "section": "7.1 Decision Trees",
+      "caption": "A two-level decision tree for loan approval. Every path from the root to a leaf is a readable rule.",
+      "visual_type": "decision tree",
+      "description": "Root question 'Income above 40k?'. If no: 'Has guarantor?' — yes leads to Approve, no leads to Reject. If yes: 'Debt ratio above 0.45?' — yes leads to Reject, no leads to Approve.",
+      "vector_text_required": ["Income above 40k?", "Has guarantor?", "Debt ratio above 0.45?", "Approve", "Reject"],
+      "facts": [
+        {"text": "Income not above 40k and has a guarantor: Approve.", "explicit": true},
+        {"text": "Income not above 40k and no guarantor: Reject.", "explicit": true},
+        {"text": "Income above 40k and debt ratio above 0.45: Reject.", "explicit": true},
+        {"text": "Income above 40k and debt ratio not above 0.45: Approve.", "explicit": true}
+      ],
+      "structured": {
+        "type": "decision_tree",
+        "root": "income",
+        "nodes": {
+          "income": {"question": "Income above 40k?", "condition_id": "income_above_40k", "feature": "income_thousands", "aliases": ["income", "annual_income", "income_k"], "operator": ">", "threshold": 40, "unit": "thousands", "rescale_if_at_least": 1000, "rescale_divisor": 1000, "yes": "debt", "no": "guarantor"},
+          "guarantor": {"question": "Has guarantor?", "condition_id": "has_guarantor", "feature": "has_guarantor", "aliases": ["guarantor"], "operator": "is_true", "yes": "leaf_approve_1", "no": "leaf_reject_1"},
+          "debt": {"question": "Debt ratio above 0.45?", "condition_id": "debt_ratio_above_0_45", "feature": "debt_ratio", "aliases": ["debt_to_income", "dti"], "operator": ">", "threshold": 0.45, "unit": "ratio", "percent_if_above_1": true, "yes": "leaf_reject_2", "no": "leaf_approve_2"}
+        },
+        "leaves": {"leaf_approve_1": "Approve", "leaf_reject_1": "Reject", "leaf_reject_2": "Reject", "leaf_approve_2": "Approve"}
+      }
+    },
+    {
+      "id": "figure:7.1.2", "label": "Figure 7.1.2", "page": 34, "section": "7.1 Decision Trees",
+      "caption": "Three impurity measures for a two-class group, as the proportion of one class varies.",
+      "visual_type": "line plot",
+      "description": "Impurity (0 to 1) against the proportion of class 1, p (0 to 1). Three curves — Entropy (bits), Gini ×2 and Misclassification — are all zero at p = 0 and p = 1 and largest at p = 0.5, where entropy reaches 1 bit. Entropy is the most rounded curve; misclassification is a tent shape.",
+      "vector_text_required": ["Entropy (bits)", "Gini", "Misclassification", "Proportion of class 1"],
+      "facts": [
+        {"text": "All three impurity measures are zero for a pure group and largest at p = 0.5.", "explicit": true},
+        {"text": "Entropy equals 1 bit at p = 0.5; the Gini index is plotted multiplied by 2.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:7.3.1", "label": "Figure 7.3.1", "page": 36, "section": "7.3 Support Vector Machines",
+      "caption": "Left: a linear SVM with its margin (dashed) and support vectors (circled). Right: a kernel SVM drawing a curved boundary between two interleaved crescents.",
+      "visual_type": "two scatter plots with boundaries",
+      "description": "Left panel 'Maximum-margin hyperplane': two separable groups of points over x1 and x2 (-4 to 4), a solid straight boundary, two dashed margin lines, and the few points on the margin circled as support vectors. Right panel 'RBF kernel boundary': two interleaved crescents separated by a curved boundary.",
+      "vector_text_required": ["Maximum-margin hyperplane", "RBF kernel boundary"],
+      "facts": [
+        {"text": "Only the circled support vectors on the margin determine the linear SVM boundary.", "explicit": true},
+        {"text": "An RBF-kernel SVM separates the crescents with a curved boundary.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:8.1.1", "label": "Figure 8.1.1", "page": 39, "section": "8.1 From Neurons to Networks",
+      "caption": "A fully connected network with three inputs, two hidden layers of four units, and two outputs. Every arrow carries its own learned weight—46 parameters in all, including biases.",
+      "visual_type": "network diagram",
+      "description": "Four columns of circles labelled Input (3 units), Hidden 1 (4 units), Hidden 2 (4 units) and Output (2 units). Every unit is connected by an arrow to every unit of the next layer.",
+      "vector_text_required": ["Input", "Hidden 1", "Hidden 2", "Output"],
+      "facts": [
+        {"text": "Layer sizes 3 -> 4 -> 4 -> 2, fully connected.", "explicit": true},
+        {"text": "46 parameters in all, including biases: 3×4+4 + 4×4+4 + 4×2+2 = 16 + 20 + 10.", "explicit": true}
+      ],
+      "structured": {"type": "network", "layers": [3, 4, 4, 2], "parameters": 46}
+    },
+    {
+      "id": "figure:8.2.1", "label": "Figure 8.2.1", "page": 39, "section": "8.2 Activation Functions",
+      "caption": "Common activation functions.",
+      "visual_type": "line plot",
+      "description": "Four activation functions plotted for z from -4 to 4 (y from -1 to 3): Sigmoid (S-curve between 0 and 1), tanh (S-curve between -1 and 1), ReLU (zero for negative z, then the identity) and Leaky ReLU (a small negative slope for negative z, then the identity).",
+      "vector_text_required": ["Sigmoid", "tanh", "ReLU", "Leaky ReLU"],
+      "facts": [
+        {"text": "Plotted functions: Sigmoid, tanh, ReLU, Leaky ReLU.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:9.1.1", "label": "Figure 9.1.1", "page": 43, "section": "9.1 Clustering",
+      "caption": "k-means with three clusters. Crosses mark the centroids after 1, 2 and 10 rounds; starting from a poor position, they quickly migrate to the true groups.",
+      "visual_type": "three scatter plots",
+      "description": "Three panels of the same points coloured by cluster: 'After 1 iteration', 'After 2 iterations' and 'After 10 iterations'. Crosses mark the three centroids, which start in poor positions and move to the centres of the three true groups.",
+      "vector_text_required": ["After 1 iteration", "After 2 iterations", "After 10 iterations"],
+      "facts": [
+        {"text": "k-means with k = 3; centroids shown after 1, 2 and 10 iterations.", "explicit": true}
+      ]
+    },
+    {
+      "id": "figure:9.3.1", "label": "Figure 9.3.1", "page": 45, "section": "9.3 Dimensionality Reduction",
+      "caption": "Left: the two principal directions of correlated two-dimensional data. Right: explained variance for small images of handwritten digits; about 20 of the 64 components retain 90% of the variation.",
+      "visual_type": "scatter plot and scree plot",
+      "description": "Left panel 'Principal directions': correlated 2-D points over x1 and x2 with two perpendicular arrows, PC1 along the main spread and PC2 across it. Right panel 'Scree plot (8×8 digit images)': explained variance ratio against Component (0 to about 64), with bars or points for Individual components and a rising Cumulative curve that reaches about 0.9 at roughly 20 components.",
+      "vector_text_required": ["Principal directions", "Scree plot", "PC1", "PC2", "Cumulative", "Individual", "Component"],
+      "facts": [
+        {"text": "About 20 of the 64 components retain 90% of the variation.", "explicit": true},
+        {"text": "PC1 points along the direction of greatest spread; PC2 is perpendicular to it.", "explicit": true}
+      ]
+    }
+  ]
+}
