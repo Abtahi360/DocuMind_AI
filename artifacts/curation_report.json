@@ -1,0 +1,633 @@
+{
+  "tables": [
+    {
+      "id": "table:1.2.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 36,
+      "status": "verified"
+    },
+    {
+      "id": "table:1.3.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 20,
+      "status": "verified"
+    },
+    {
+      "id": "table:2.3.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 24,
+      "status": "verified"
+    },
+    {
+      "id": "table:3.5.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 23,
+      "status": "verified"
+    },
+    {
+      "id": "table:4.4.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 20,
+      "status": "verified"
+    },
+    {
+      "id": "table:5.3.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 8,
+      "status": "verified"
+    },
+    {
+      "id": "table:5.3.2",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 18,
+      "status": "verified"
+    },
+    {
+      "id": "table:5.5.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 16,
+      "status": "verified"
+    },
+    {
+      "id": "table:6.1.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 15,
+      "status": "verified"
+    },
+    {
+      "id": "table:6.2.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 20,
+      "status": "verified"
+    },
+    {
+      "id": "table:7.2.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 17,
+      "status": "verified"
+    },
+    {
+      "id": "table:7.3.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 12,
+      "status": "verified"
+    },
+    {
+      "id": "table:8.2.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 18,
+      "status": "verified"
+    },
+    {
+      "id": "table:9.3.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 24,
+      "status": "verified"
+    },
+    {
+      "id": "table:A.1.1",
+      "checks": {
+        "caption": true,
+        "rows_ordered_and_aligned": true,
+        "cells_match": true
+      },
+      "errors": [],
+      "cells_checked": 45,
+      "status": "verified"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure:1.5.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Define Collect & Engineer Train",
+        "problem features model",
+        "clean data",
+        "new data",
+        "Deploy & Tune hyper- Evaluate on",
+        "Final test",
+        "monitor parameters validation set",
+        "set check"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:2.2.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Univariate Gaussian densities Bivariate Gaussian, ρ = 0.7",
+        "3",
+        "μ = 0, σ = 1",
+        "μ = 0, σ = 2",
+        "0.5 2",
+        "μ = 2, σ = 0.7",
+        "0.4 1",
+        "0.3",
+        "0",
+        "x²",
+        "0.2",
+        "-1",
+        "0.1",
+        "-2",
+        "0.0",
+        "-3",
+        "-6 -4 -2 0 2 4 6 -2 0 2",
+        "x x1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:2.3.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Learning rate η = 0.1 Learning rate η = 0.6",
+        "3 3",
+        "2 2",
+        "1 1",
+        "0 0",
+        "w²",
+        "w²",
+        "-1 -1",
+        "-2 -2",
+        "-3 -3",
+        "-3 -2 -1 0 1 2 3 -3 -2 -1 0 1 2 3",
+        "w1 w1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:3.2.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Observations",
+        "25",
+        "Fit: ŷ = 1.91x + 3.43",
+        "20",
+        "Target y",
+        "15",
+        "10",
+        "5",
+        "0 2 4 6 8 10",
+        "Feature x"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:3.3.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Degree 1 (underfit) Degree 3 (good fit) Degree 12 (overfit)",
+        "1",
+        "0",
+        "y",
+        "-1",
+        "0.0 0.5 1.0 0.0 0.5 1.0 0.0 0.5 1.0",
+        "x x x"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:3.4.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "1.4",
+        "Bias²",
+        "1.2 Variance",
+        "sweet spot",
+        "Expected test error",
+        "1.0",
+        "Irreducible noise",
+        "0.8",
+        "Error",
+        "0.6",
+        "0.4",
+        "0.2",
+        "0.0",
+        "Model complexity →"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:4.1.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Sigmoid σ(z) = 1/(1 + e⁻^z) Logistic regression: P(y = 1 ∣ x)",
+        "1.0 4",
+        "0.90",
+        "0.8",
+        "0.75",
+        "2",
+        "0.6 0.60",
+        "0",
+        "x²",
+        "0.45",
+        "0.4",
+        "0.30",
+        "-2",
+        "0.2",
+        "0.15",
+        "0.0 -4",
+        "0.00",
+        "-5 0 5 -4 -2 0 2 4",
+        "z x1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:5.2.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "training fold validation fold",
+        "Round 1 score 1",
+        "Round 2 score 2",
+        "Round 3 score 3",
+        "Round 4 score 4",
+        "Round 5 score 5",
+        "Cross-validation score = average of the five scores"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:5.3.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "1.0",
+        "0.8",
+        "True positive rate",
+        "0.6",
+        "0.4",
+        "0.2",
+        "Logistic regression (AUC=0.86)",
+        "k-NN (k=15) (AUC=0.95)",
+        "0.0 Random guess",
+        "0.0 0.2 0.4 0.6 0.8 1.0",
+        "False positive rate"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:5.5.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "1.2 Training loss",
+        "Validation loss",
+        "1.0",
+        "early stop",
+        "0.8",
+        "Loss",
+        "0.6",
+        "0.4",
+        "0.2",
+        "0.0",
+        "0 20 40 60 80 100",
+        "Epoch"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:6.1.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "k = 1 k = 15 k = 75"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:7.1.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Income above 40k?",
+        "no yes",
+        "Has guarantor? Debt ratio above 0.45?",
+        "yes yes no",
+        "no",
+        "Approve Reject Reject Approve"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:7.1.2",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "1.0",
+        "0.8",
+        "0.6",
+        "Impurity",
+        "0.4",
+        "0.2 Entropy (bits)",
+        "Gini ×2",
+        "Misclassification",
+        "0.0",
+        "0.0 0.2 0.4 0.6 0.8 1.0",
+        "Proportion of class 1, p"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:7.3.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Maximum-margin hyperplane RBF kernel boundary",
+        "4 1.5",
+        "3",
+        "1.0",
+        "2",
+        "1",
+        "0.5",
+        "0",
+        "x²",
+        "0.0",
+        "-1",
+        "-2",
+        "-0.5",
+        "-3",
+        "-4 -1.0",
+        "-4 -2 0 2 4 -1 0 1 2",
+        "x1 x1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:8.1.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Input Output",
+        "Hidden 1 Hidden 2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:8.2.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "3",
+        "Sigmoid",
+        "tanh",
+        "2 ReLU",
+        "Leaky ReLU",
+        "1",
+        "0",
+        "-1",
+        "-4 -3 -2 -1 0 1 2 3 4",
+        "z"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:9.1.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "After 1 iteration After 2 iterations After 10 iterations"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "figure:9.3.1",
+      "checks": {
+        "caption": true,
+        "vector_text": true,
+        "no_prose_inside_region": true
+      },
+      "errors": [],
+      "vector_text_in_pdf": [
+        "Scree plot (8×8 digit images)",
+        "Principal directions",
+        "1.0",
+        "4",
+        "Explained variance ratio",
+        "0.8",
+        "2",
+        "0.6",
+        "x²",
+        "0",
+        "PC2 0.4",
+        "-2",
+        "PC1 0.2",
+        "Cumulative",
+        "Individual",
+        "-4 0.0",
+        "-2 0 2 4 6",
+        "0 10 20 30 40 50 60",
+        "x1",
+        "Component"
+      ],
+      "status": "verified"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "equation:2.2.1",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "equation:2.3.1",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "equation:3.1.1",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "formula:house_price",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "equation:4.1.1",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "formula:odds_multiplier",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "formula:classification_metrics",
+      "status": "verified",
+      "errors": []
+    },
+    {
+      "id": "formula:mlp_parameters",
+      "status": "verified",
+      "errors": []
+    }
+  ],
+  "unexpected_floats": [],
+  "equations_missing_curation": [],
+  "equations_not_found_in_pdf": [],
+  "summary": {
+    "tables": {
+      "total": 15,
+      "verified": 15
+    },
+    "figures": {
+      "total": 18,
+      "verified": 18
+    },
+    "formulas": {
+      "total": 8,
+      "verified": 8
+    }
+  },
+  "all_verified": true
+}
