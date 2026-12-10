@@ -1,0 +1,47 @@
+{
+  "set": "benchmarks",
+  "purpose": "The four official questions from the task description, run separately from the held-out test set.",
+  "questions": [
+    {
+      "id": "bench-table", "category": "table",
+      "question": "Which algorithms are slow to scale to big data?",
+      "expected_answer": "k-nearest neighbours and kernel SVM (Table A.1.1, PDF p.47).",
+      "expect_abstain": false,
+      "must_contain_any": [["nearest neighbours", "nearest neighbors", "k-nn"], ["kernel svm", "kernel support vector"]],
+      "must_not_contain": ["random forest", "naïve bayes", "naive bayes", "gradient boosting"],
+      "expected_sources": [{"page": 47, "type": "table", "label": "Table A.1.1"}],
+      "expected_evidence": ["table:A.1.1"],
+      "verified_against": "PDF p.47 Table A.1.1 column 'Scales to big data': slow for k-nearest neighbours and Kernel SVM; yes for all others."
+    },
+    {
+      "id": "bench-figure", "category": "figure",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "expected_answer": "No, reject (Figure 7.1.1, PDF p.33).",
+      "expect_abstain": false,
+      "must_contain_any": [["reject", "not approved"]],
+      "expected_sources": [{"page": 33, "type": "figure", "label": "Figure 7.1.1"}],
+      "expected_evidence": ["figure:7.1.1"],
+      "verified_against": "PDF p.33 Figure 7.1.1: Income above 40k? yes -> Debt ratio above 0.45? yes -> Reject."
+    },
+    {
+      "id": "bench-calc", "category": "calculation",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "expected_answer": "$179,500: 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand (PDF p.16).",
+      "expect_abstain": false,
+      "must_contain_any": [["179,500", "179500", "179.5"]],
+      "expected_sources": [{"page": 16, "type": "formula"}, {"page": 16, "type": "text"}],
+      "expected_evidence": ["formula:house_price", {"contains": "intercept of 40", "page": 16}],
+      "verified_against": "PDF p.16 worked example: intercept 40, weight 2.1 on area, −1.5 on age, prices in thousands of dollars."
+    },
+    {
+      "id": "bench-premise", "category": "text",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "expected_answer": "No, only lasso does (Table 3.5.1, PDF p.18).",
+      "expect_abstain": false,
+      "must_contain_any": [["no", "not", "rarely", "does not"], ["lasso"]],
+      "expected_sources": [{"page": 18, "type": "table", "label": "Table 3.5.1"}, {"page": 17, "type": "text"}, {"page": 18, "type": "text"}],
+      "expected_evidence": ["table:3.5.1", {"contains": "rarely sets any weight exactly to zero", "page": 17}],
+      "verified_against": "PDF p.18 Table 3.5.1 row 'Sets weights exactly to zero': OLS no, Ridge no, Lasso yes; p.17 ridge 'rarely sets any weight exactly to zero'."
+    }
+  ]
+}
