@@ -1,0 +1,200 @@
+{
+  "description": "The 15 tables of Machine_Learning_Essentials.pdf, transcribed from the PDF text layer (PyMuPDF dump) and checked cell by cell against word positions by ingest/curated.py at build time. page = PDF page (1-48).",
+  "verification_method": "Each cell's words are located inside its column band and row band of the table region on the PDF page; the concatenated letters/digits must equal the cell exactly. Row order (top to bottom) and column order (left to right) are checked. Results: artifacts/curation_report.json.",
+  "tables": [
+    {
+      "id": "table:1.2.1", "label": "Table 1.2.1", "page": 6, "section": "1.2 Data, Features and Targets",
+      "caption": "A toy housing dataset. Each row is one example; the last column is the target.",
+      "orientation": "rows_are_examples",
+      "headers": ["House", "Area (m²)", "Bedrooms", "Age (years)", "Distance to centre (km)", "Price ($1000)"],
+      "rows": [
+        ["1", "82", "2", "15", "6.5", "210"],
+        ["2", "120", "3", "4", "9.0", "345"],
+        ["3", "65", "1", "32", "2.1", "190"],
+        ["4", "150", "4", "10", "14.2", "360"],
+        ["5", "98", "3", "22", "4.8", "268"]
+      ]
+    },
+    {
+      "id": "table:1.3.1", "label": "Table 1.3.1", "page": 7, "section": "1.3 Types of Learning",
+      "caption": "The main learning paradigms at a glance.",
+      "orientation": "rows_are_items",
+      "headers": ["Paradigm", "Training signal", "Typical goal", "Example algorithms"],
+      "rows": [
+        ["Supervised", "Inputs with correct labels", "Predict labels for new cases", "Linear and logistic regression, trees, SVM, neural networks"],
+        ["Unsupervised", "Inputs only", "Discover hidden structure", "k-means, Gaussian mixtures, PCA"],
+        ["Reinforcement", "Rewards from actions", "Maximise long-term reward", "Q-learning, policy-gradient methods"],
+        ["Self-supervised", "Labels derived from the data itself", "Learn reusable representations", "Masked-word prediction, contrastive learning"]
+      ]
+    },
+    {
+      "id": "table:2.3.1", "label": "Table 2.3.1", "page": 13, "section": "2.3 Optimisation",
+      "caption": "Optimisation methods compared.",
+      "orientation": "rows_are_items",
+      "headers": ["Method", "Cost per step", "Stability", "Typical use"],
+      "rows": [
+        ["Batch gradient descent", "whole dataset", "very smooth", "small, convex problems"],
+        ["Stochastic (SGD)", "one example", "noisy", "streaming or very large data"],
+        ["Mini-batch SGD", "small batch", "balanced", "standard for neural networks"],
+        ["SGD with momentum", "small batch", "smoother", "deep networks, long valleys"],
+        ["Adam", "small batch", "robust default", "most deep-learning applications"]
+      ]
+    },
+    {
+      "id": "table:3.5.1", "label": "Table 3.5.1", "page": 18, "section": "3.5 Regularisation",
+      "caption": "Ordinary, ridge and lasso regression compared.",
+      "orientation": "rows_are_properties",
+      "headers": ["", "Ordinary least squares", "Ridge", "Lasso"],
+      "rows": [
+        ["Penalty on weights", "none", "sum of squares", "sum of absolute values"],
+        ["Direct formula available", "yes", "yes", "no"],
+        ["Sets weights exactly to zero", "no", "no", "yes"],
+        ["Handles correlated features", "poorly", "well", "keeps one, drops others"],
+        ["Main benefit", "simplicity", "stability", "feature selection"]
+      ]
+    },
+    {
+      "id": "table:4.4.1", "label": "Table 4.4.1", "page": 22, "section": "4.4 Generative and Discriminative Approaches",
+      "caption": "Generative versus discriminative classification.",
+      "orientation": "rows_are_properties",
+      "headers": ["", "Generative", "Discriminative"],
+      "rows": [
+        ["What it learns", "how each class produces data", "where the class boundary lies"],
+        ["Examples", "Naïve Bayes, discriminant analysis", "logistic regression, SVM, neural nets"],
+        ["With little data", "often better", "may overfit"],
+        ["With lots of data", "limited by its assumptions", "usually more accurate"],
+        ["Can create new examples", "yes", "no"],
+        ["Missing feature values", "handled naturally", "need filling in first"]
+      ]
+    },
+    {
+      "id": "table:5.3.1", "label": "Table 5.3.1", "page": 25, "section": "5.3 Measuring Classification Performance",
+      "caption": "The binary confusion matrix.",
+      "orientation": "matrix",
+      "row_header": "Actual", "column_header": "Predicted",
+      "headers": ["", "Positive", "Negative"],
+      "rows": [
+        ["Positive", "True positive (TP)", "False negative (FN)"],
+        ["Negative", "False positive (FP)", "True negative (TN)"]
+      ],
+      "notes": "Rows are the actual class (rotated label 'Actual'); columns are the predicted class (spanner 'Predicted')."
+    },
+    {
+      "id": "table:5.3.2", "label": "Table 5.3.2", "page": 26, "section": "5.3 Measuring Classification Performance",
+      "caption": "Classification measures derived from the confusion matrix.",
+      "orientation": "rows_are_items",
+      "headers": ["Measure", "Calculation", "Question answered"],
+      "rows": [
+        ["Accuracy", "(TP + TN) / all", "What fraction is correct?"],
+        ["Precision", "TP / (TP + FP)", "How reliable are the alarms?"],
+        ["Recall", "TP / (TP + FN)", "How many positives were found?"],
+        ["Specificity", "TN / (TN + FP)", "How many negatives were cleared?"],
+        ["F1 score", "harmonic mean of precision and recall", "Balance of the two"]
+      ]
+    },
+    {
+      "id": "table:5.5.1", "label": "Table 5.5.1", "page": 28, "section": "5.5 Diagnosing Problems",
+      "caption": "Reading training and validation errors.",
+      "orientation": "rows_are_cases",
+      "headers": ["Training error", "Validation error", "Diagnosis", "Remedies"],
+      "rows": [
+        ["High", "High", "Underfitting (high bias)", "richer features, more flexible model, less regularisation, longer training"],
+        ["Low", "High", "Overfitting (high variance)", "more data, regularisation, simpler model, early stopping, augmentation"],
+        ["Low", "Low and close", "Good fit", "confirm once on the test set"]
+      ]
+    },
+    {
+      "id": "table:6.1.1", "label": "Table 6.1.1", "page": 30, "section": "6.1 k-Nearest Neighbours",
+      "caption": "Common distance measures and where they are used.",
+      "orientation": "rows_are_items",
+      "headers": ["Distance", "Idea", "Typical use"],
+      "rows": [
+        ["Euclidean", "straight-line distance", "continuous measurements"],
+        ["Manhattan", "sum of differences along each axis", "grid-like data, robustness to outliers"],
+        ["Cosine", "difference in direction only", "documents, word and image embeddings"],
+        ["Hamming", "number of positions that differ", "binary codes, categorical data"]
+      ]
+    },
+    {
+      "id": "table:6.2.1", "label": "Table 6.2.1", "page": 31, "section": "6.2 Naïve Bayes",
+      "caption": "k-nearest neighbours versus Naïve Bayes.",
+      "orientation": "rows_are_properties",
+      "headers": ["", "k-NN", "Naïve Bayes"],
+      "rows": [
+        ["Training effort", "none (stores data)", "one pass of counting"],
+        ["Prediction effort", "high (compares with all data)", "very low"],
+        ["Main assumption", "similar inputs, similar outputs", "features independent within class"],
+        ["Needs feature scaling", "yes", "no"],
+        ["Many features", "struggles", "handles well"],
+        ["Typical strength", "flexible boundaries", "text classification"]
+      ]
+    },
+    {
+      "id": "table:7.2.1", "label": "Table 7.2.1", "page": 35, "section": "7.2 Ensemble Methods",
+      "caption": "Bagging versus boosting.",
+      "orientation": "rows_are_properties",
+      "headers": ["", "Bagging / random forest", "Gradient boosting"],
+      "rows": [
+        ["How learners are trained", "independently, in parallel", "one after another"],
+        ["Typical base learner", "deep trees", "shallow trees"],
+        ["Mainly reduces", "variance", "bias"],
+        ["Risk of overfitting", "low", "higher; needs early stopping"],
+        ["Key settings", "number of trees, features per split", "number of trees, depth, learning rate"]
+      ]
+    },
+    {
+      "id": "table:7.3.1", "label": "Table 7.3.1", "page": 36, "section": "7.3 Support Vector Machines",
+      "caption": "Common kernels.",
+      "orientation": "rows_are_items",
+      "headers": ["Kernel", "Effect", "Settings to tune"],
+      "rows": [
+        ["Linear", "straight boundaries in the original space", "C only"],
+        ["Polynomial", "boundaries built from feature interactions", "degree, C"],
+        ["Radial basis function", "smooth, flexible, local boundaries", "width (gamma), C"]
+      ]
+    },
+    {
+      "id": "table:8.2.1", "label": "Table 8.2.1", "page": 40, "section": "8.2 Activation Functions",
+      "caption": "Activation functions at a glance.",
+      "orientation": "rows_are_items",
+      "headers": ["Name", "Output range", "Typical role and notes"],
+      "rows": [
+        ["Sigmoid", "0 to 1", "output for binary classification; saturates"],
+        ["tanh", "−1 to 1", "centred on zero; saturates; common in recurrent nets"],
+        ["ReLU", "0 upwards", "default for hidden layers; fast and simple"],
+        ["Leaky ReLU", "all values", "small slope for negatives avoids “dead” units"],
+        ["Softmax", "0 to 1, sums to 1", "output layer for multiclass classification"]
+      ]
+    },
+    {
+      "id": "table:9.3.1", "label": "Table 9.3.1", "page": 46, "section": "9.3 Dimensionality Reduction",
+      "caption": "Summary of the unsupervised methods in this chapter.",
+      "orientation": "rows_are_items",
+      "headers": ["Method", "Output", "How it is fitted", "Main choice"],
+      "rows": [
+        ["k-means", "one cluster per example", "assign–update rounds", "number of clusters"],
+        ["Gaussian mixture", "membership probabilities", "expectation–maximisation", "number and shape of components"],
+        ["DBSCAN", "clusters of any shape, plus noise", "density search", "neighbourhood size"],
+        ["PCA", "compact coordinates", "eigendecomposition", "number of components"],
+        ["Autoencoder", "learned compact code", "back-propagation", "size of the bottleneck"]
+      ],
+      "notes": "'eigendecomposition' is broken across two lines in the PDF ('eigen-' / 'decomposition'); it is read as one word."
+    },
+    {
+      "id": "table:A.1.1", "label": "Table A.1.1", "page": 47, "section": "A.1 Algorithm Selection Guide",
+      "caption": "A practical guide to the algorithms in this book.",
+      "orientation": "rows_are_items",
+      "headers": ["Algorithm", "Interpretability", "Needs scaling", "Scales to big data", "Best suited for"],
+      "rows": [
+        ["Linear / logistic regression", "high", "yes", "yes", "baselines, explanation, many sparse features"],
+        ["k-nearest neighbours", "medium", "yes", "slow", "small, low-dimensional data"],
+        ["Naïve Bayes", "medium", "no", "yes", "text classification"],
+        ["Decision tree", "high", "no", "yes", "readable rules, mixed feature types"],
+        ["Random forest", "medium", "no", "yes", "robust default for tables"],
+        ["Gradient boosting", "low", "no", "yes", "highest accuracy on tables"],
+        ["Kernel SVM", "low", "yes", "slow", "medium-sized, high-dimensional data"],
+        ["Neural network", "low", "yes", "yes", "images, audio, text, very large data"]
+      ]
+    }
+  ]
+}
