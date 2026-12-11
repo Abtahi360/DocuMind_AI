@@ -1,4 +1,4 @@
-# Generates notebooks/DocuMind_Kaggle_Execution.ipynb. The notebook runs the real project modules
+﻿# Generates notebooks/DocuMind_Kaggle_Execution.ipynb. The notebook runs the real project modules
 # (pytest, ingest.build, ingest.inspect_pdf, eval.run_eval, uvicorn) from the uploaded source archive.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -76,12 +76,33 @@ if key:
         if "generateContent" in actions and "gemini" in m.name:
             names.append(m.name.replace("models/", ""))
     print("models supporting generateContent:", names)
-    preferred = ["gemini-3.8-flash", "gemini-3-flash", "gemini-2.5-flash"]
-    chosen = next((p for p in preferred if p in names), next((n for n in names if "flash" in n and "lite" not in n and "preview" not in n), None))
-    ENV["GEMINI_MODEL"] = chosen
+    # Free-tier quotas are per model: probe the preferred models with one tiny request each
+    # and use the first one that is not rate-limited. Quota IDs of any 429 are recorded.
+    import re as _re
+    from google.genai import errors as _gerr, types as _gtypes
+    preferred = [p for p in ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash"] if p in names]
+    probe, chosen = {}, None
+    for model in preferred:
+        try:
+            client.models.generate_content(model=model, contents="Reply with the single word OK.",
+                                           config=_gtypes.GenerateContentConfig(temperature=0.0, max_output_tokens=8))
+            probe[model] = "ok"
+            chosen = model
+            break
+        except _gerr.APIError as exc:
+            text = str(exc) + " " + json.dumps(getattr(exc, "details", None), default=str)
+            quota = sorted(set(_re.findall(r"quotaId['\"]?\s*[:=]\s*['\"]([A-Za-z0-9_\-]+)", text)))
+            delay = _re.search(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s", text)
+            probe[model] = {"http": getattr(exc, "code", None), "quota_ids": quota, "retry_delay_s": float(delay.group(1)) if delay else None}
+        except Exception as exc:
+            probe[model] = {"error": type(exc).__name__}
+    print("model probe:", json.dumps(probe, indent=1))
+    ENV["GEMINI_MODEL"] = chosen or (preferred[0] if preferred else "gemini-3.8-flash")
     SUMMARY["gemini_models_available"] = names
-    SUMMARY["gemini_model"] = chosen
-    print("using model:", chosen)
+    SUMMARY["gemini_model_probe"] = probe
+    SUMMARY["gemini_model"] = ENV["GEMINI_MODEL"]
+    SUMMARY["gemini_quota_available"] = chosen is not None
+    print("using model:", ENV["GEMINI_MODEL"], "" if chosen else "(every probed model is rate-limited: answers will be quota-blocked)")
 else:
     print("LIVE LLM TESTS BLOCKED: add the Kaggle secret GEMINI_API_KEY and attach it to this notebook.")
 (OUT / "run_summary.json").write_text(json.dumps(SUMMARY, indent=2))
@@ -128,8 +149,8 @@ for _ in range(120):
 smoke["empty_question"] = call("POST", "/ask", {"question": ""})
 smoke["blank_question"] = call("POST", "/ask", {"question": "   "})
 smoke["docs_status"] = urllib.request.urlopen("http://127.0.0.1:8000/docs").status
-for q in ["Which algorithms are slow to scale to big data?", "Loan tree: income above 40k, debt ratio 0.5. Approve?",
-          "House-price model: 70 square metres, 5 years old. Price?", "Does ridge regression set weights to exactly zero?"]:
+# Two live questions over real HTTP (a text answer and a tool call); the full set runs in the evaluation.
+for q in ["Which algorithms are slow to scale to big data?", "Loan tree: income above 40k, debt ratio 0.5. Approve?"]:
     smoke[q] = call("POST", "/ask", {"question": q}); time.sleep(4)
 server.terminate(); server.wait(timeout=30)
 (OUT / "api_smoke.json").write_text(json.dumps(smoke, indent=2, ensure_ascii=False))
@@ -140,7 +161,7 @@ print(json.dumps(smoke, indent=2, ensure_ascii=False)[:6000])
 
 Add-Code @'
 # 5. Evaluation: retrieval metrics always; end-to-end answers when the Gemini key is configured.
-step("eval", [sys.executable, "-m", "eval.run_eval", "--sets", "dev", "test", "benchmarks", "--out", str(OUT / "eval")], cwd=WORK, env=ENV, timeout=5400)
+step("eval", [sys.executable, "-m", "eval.run_eval", "--sets", "benchmarks", "test", "dev", "--out", str(OUT / "eval")], cwd=WORK, env=ENV, timeout=5400)
 '@
 
 Add-Code @'

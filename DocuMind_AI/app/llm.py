@@ -5,15 +5,18 @@ returns a validated ``LLMDecision``. ``GeminiProvider`` implements it with the
 ``google-genai`` SDK (structured JSON output, temperature 0). ``StaticProvider``
 is used by tests.
 
-Failure policy: at most one retry, and only for transient errors (HTTP 429/5xx,
-timeouts) or malformed output. Anything else raises ``LLMError`` and the API
-answers HTTP 503: an LLM failure is never disguised as an abstention.
+Failure policy: at most one retry, and only for transient errors (HTTP 5xx,
+timeouts), malformed output, or a 429 whose requested retry delay is short. A 429
+raises ``RateLimitError`` (with the quota IDs and retry delay Gemini reports); a
+per-day quota is never retried. Anything else raises ``LLMError``. The API answers
+HTTP 503 in both cases: an LLM failure is never disguised as an abstention.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from typing import Callable, Protocol
 
@@ -23,9 +26,56 @@ from .schemas import LLMDecision, decision_from_dict
 
 log = logging.getLogger("documind.llm")
 
+# Longest provider-requested wait the API will spend inside one request before retrying.
+RETRY_WAIT_LIMIT_S = 10.0
+
 
 class LLMError(RuntimeError):
     """The LLM could not produce a valid decision."""
+
+
+class RateLimitError(LLMError):
+    """The provider refused the call because a usage quota is exhausted (HTTP 429)."""
+
+    def __init__(self, message: str, retry_after_s: float | None = None, quota_ids: list[str] | None = None):
+        super().__init__(message)
+        self.retry_after_s = retry_after_s
+        self.quota_ids = list(quota_ids or [])
+
+    @property
+    def daily(self) -> bool:
+        """True when a per-day quota is exhausted: retrying within minutes cannot help."""
+        return any("perday" in q.lower() for q in self.quota_ids)
+
+
+_RETRY_DELAY = re.compile(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s")
+_RETRY_IN = re.compile(r"retry in (\d+(?:\.\d+)?)\s*s", re.IGNORECASE)
+_QUOTA_ID = re.compile(r"quotaId['\"]?\s*[:=]\s*['\"]([A-Za-z0-9_\-]+)")
+
+
+def quota_info(exc: Exception) -> tuple[float | None, list[str]]:
+    """Retry delay (seconds) and quota IDs from a Gemini 429 error.
+
+    Gemini reports them as ``google.rpc.RetryInfo.retryDelay`` ("33s") and
+    ``google.rpc.QuotaFailure.violations[].quotaId`` inside the error details.
+    The structured details are read when present; the message text is the fallback.
+    """
+    blobs = [str(exc)]
+    details = getattr(exc, "details", None)
+    if details is not None:
+        try:
+            blobs.append(json.dumps(details))
+        except (TypeError, ValueError):
+            blobs.append(str(details))
+    text = "\n".join(blobs)
+    delay = None
+    for pattern in (_RETRY_DELAY, _RETRY_IN):
+        match = pattern.search(text)
+        if match:
+            delay = float(match.group(1))
+            break
+    quota_ids = sorted(set(_QUOTA_ID.findall(text)))
+    return delay, quota_ids
 
 
 class LLMProvider(Protocol):
@@ -106,7 +156,20 @@ class GeminiProvider:
                     schema_fallback_used = True
                     attempt -= 1
                     continue
-                if code is not None and (code == 429 or code >= 500) and attempt < attempts:
+                if code == 429:
+                    delay, quota_ids = quota_info(exc)
+                    error = RateLimitError(
+                        f"Gemini quota exhausted (429): quota={quota_ids or 'unknown'} retry_after={delay}",
+                        retry_after_s=delay,
+                        quota_ids=quota_ids,
+                    )
+                    log.warning("Gemini 429 on attempt %d: quota=%s retry_after=%s", attempt, quota_ids, delay)
+                    # One retry, and only if the provider says a short wait will help.
+                    if not error.daily and attempt < attempts and (delay is None or delay <= RETRY_WAIT_LIMIT_S):
+                        time.sleep(delay if delay is not None else 2.0)
+                        continue
+                    raise error from exc
+                if code is not None and code >= 500 and attempt < attempts:
                     time.sleep(2.0 * attempt)
                     continue
                 raise LLMError(f"Gemini API error {code}: {message[:300]}") from exc

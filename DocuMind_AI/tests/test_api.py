@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import Settings
-from app.llm import LLMError, StaticProvider
+from app.llm import LLMError, RateLimitError, StaticProvider, quota_info
 from app.main import ServiceState, create_app
 from app.reasoning import ABSTAIN_ANSWER, Answerer
 from conftest import FakeRetriever
@@ -51,6 +51,46 @@ def test_llm_error_is_503_not_abstention(fake_kb, registry, figures):
         response = client.post("/ask", json={"question": "What is ridge regression?"})
     assert response.status_code == 503
     assert "answer" not in response.json()
+
+
+@pytest.mark.parametrize(
+    "quota_ids, delay, header, retry_after",
+    [
+        (["GenerateRequestsPerMinutePerProjectPerModel-FreeTier"], 33.0, "quota_rate", "33"),
+        (["GenerateRequestsPerDayPerProjectPerModel-FreeTier"], 20.0, "quota_daily", "3600"),
+    ],
+)
+def test_quota_error_is_503_with_retry_after(fake_kb, registry, figures, quota_ids, delay, header, retry_after):
+    error = RateLimitError("quota", retry_after_s=delay, quota_ids=quota_ids)
+    with client_for(fake_kb, registry, figures, [error]) as client:
+        response = client.post("/ask", json={"question": "What is ridge regression?"})
+    assert response.status_code == 503
+    assert response.headers["X-LLM-Error"] == header
+    assert response.headers["Retry-After"] == retry_after
+    assert "answer" not in response.json()
+
+
+def test_quota_info_reads_gemini_error_details():
+    class FakeAPIError(Exception):
+        details = {
+            "error": {
+                "code": 429,
+                "status": "RESOURCE_EXHAUSTED",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+                        "violations": [{"quotaMetric": "generate_content_free_tier_requests", "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}],
+                    },
+                    {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "41s"},
+                ],
+            }
+        }
+
+    delay, quota_ids = quota_info(FakeAPIError("429 RESOURCE_EXHAUSTED"))
+    assert delay == 41.0
+    assert quota_ids == ["GenerateRequestsPerDayPerProjectPerModel-FreeTier"]
+    assert RateLimitError("x", delay, quota_ids).daily
+    assert quota_info(Exception("Please retry in 12.5s.")) == (12.5, [])
 
 
 def test_missing_llm_key_is_503(fake_kb, registry, figures):

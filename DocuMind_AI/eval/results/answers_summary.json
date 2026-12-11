@@ -1,0 +1,134 @@
+{
+  "benchmarks": {
+    "questions": 4,
+    "answered_http_200": 0,
+    "llm_quota_blocked": 4,
+    "correct": 0,
+    "accuracy": 0.0,
+    "accuracy_on_answered": null,
+    "by_category": {
+      "calculation": "0/1",
+      "figure": "0/1",
+      "table": "0/1",
+      "text": "0/1"
+    },
+    "citation_accuracy": 0.0,
+    "mean_source_page_precision": null,
+    "abstention_precision": null,
+    "abstention_recall": null,
+    "api_http_200_rate": 0.0,
+    "http_status_counts": {
+      "0": 3,
+      "503": 1
+    },
+    "median_latency_s": 0.0
+  },
+  "dev": {
+    "questions": 5,
+    "answered_http_200": 0,
+    "llm_quota_blocked": 5,
+    "correct": 0,
+    "accuracy": 0.0,
+    "accuracy_on_answered": null,
+    "by_category": {
+      "calculation": "0/1",
+      "figure": "0/1",
+      "out_of_book": "0/1",
+      "table": "0/1",
+      "text": "0/1"
+    },
+    "citation_accuracy": 0.0,
+    "mean_source_page_precision": null,
+    "abstention_precision": null,
+    "abstention_recall": 0.0,
+    "api_http_200_rate": 0.0,
+    "http_status_counts": {
+      "0": 5
+    },
+    "median_latency_s": 0.0
+  },
+  "test": {
+    "questions": 25,
+    "answered_http_200": 0,
+    "llm_quota_blocked": 25,
+    "correct": 0,
+    "accuracy": 0.0,
+    "accuracy_on_answered": null,
+    "by_category": {
+      "calculation": "0/5",
+      "figure": "0/5",
+      "out_of_book": "0/5",
+      "table": "0/5",
+      "text": "0/5"
+    },
+    "citation_accuracy": 0.0,
+    "mean_source_page_precision": null,
+    "abstention_precision": null,
+    "abstention_recall": 0.0,
+    "api_http_200_rate": 0.0,
+    "http_status_counts": {
+      "0": 25
+    },
+    "median_latency_s": 0.0
+  },
+  "_status": {
+    "status": "incomplete_llm_unavailable",
+    "llm_unavailable_questions": [
+      "bench-table",
+      "bench-figure",
+      "bench-calc",
+      "bench-premise",
+      "test-text-1",
+      "test-text-2",
+      "test-text-3",
+      "test-text-4",
+      "test-text-5",
+      "test-table-1",
+      "test-table-2",
+      "test-table-3",
+      "test-table-4",
+      "test-table-5",
+      "test-figure-1",
+      "test-figure-2",
+      "test-figure-3",
+      "test-figure-4",
+      "test-figure-5",
+      "test-calc-1",
+      "test-calc-2",
+      "test-calc-3",
+      "test-calc-4",
+      "test-calc-5",
+      "test-oob-1",
+      "test-oob-2",
+      "test-oob-3",
+      "test-oob-4",
+      "test-oob-5",
+      "dev-text-1",
+      "dev-table-1",
+      "dev-figure-1",
+      "dev-calc-1",
+      "dev-oob-1"
+    ]
+  },
+  "_meta": {
+    "llm_model": "gemini-3.8-flash",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "retrieval": {
+      "benchmarks": {
+        "questions": 4,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "dev": {
+        "questions": 4,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "test": {
+        "questions": 20,
+        "recall@5": 1.0,
+        "mrr": 0.95
+      }
+    }
+  }
+}

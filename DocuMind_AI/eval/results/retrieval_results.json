@@ -18,44 +18,21 @@
   },
   "questions": [
     {
-      "id": "dev-text-1",
-      "set": "dev",
-      "category": "text",
-      "expected_ids": [
-        "text:0033",
-        "text:0034"
-      ],
-      "retrieved_ids": [
-        "text:0033",
-        "text:0034",
-        "text:0040",
-        "text:0145",
-        "text:0159",
-        "text:0045",
-        "text:0066",
-        "text:0146"
-      ],
-      "first_relevant_rank": 1,
-      "hit@5": true,
-      "reciprocal_rank": 1.0,
-      "unresolved_expectation": false
-    },
-    {
-      "id": "dev-table-1",
-      "set": "dev",
+      "id": "bench-table",
+      "set": "benchmarks",
       "category": "table",
       "expected_ids": [
-        "table:2.3.1"
+        "table:A.1.1"
       ],
       "retrieved_ids": [
+        "table:A.1.1",
+        "table:6.2.1",
+        "text:0215",
+        "text:0015",
+        "text:0016",
+        "text:0180",
         "table:2.3.1",
-        "text:0004",
-        "text:0041",
-        "text:0228",
-        "text:0065",
-        "text:0067",
-        "text:0269",
-        "text:0007"
+        "text:0259"
       ],
       "first_relevant_rank": 1,
       "hit@5": true,
@@ -63,22 +40,23 @@
       "unresolved_expectation": false
     },
     {
-      "id": "dev-figure-1",
-      "set": "dev",
+      "id": "bench-figure",
+      "set": "benchmarks",
       "category": "figure",
       "expected_ids": [
-        "figure:3.3.1"
+        "figure:7.1.1"
       ],
       "retrieved_ids": [
-        "figure:3.3.1",
-        "text:0082",
-        "table:7.3.1",
-        "text:0096",
-        "text:0085",
+        "figure:7.1.1",
+        "text:0112",
+        "text:0162",
+        "table:A.1.1",
         "figure:7.1.2",
-        "table:5.5.1",
-        "text:0003",
-        "figure:6.1.1"
+        "figure:4.1.1",
+        "text:0179",
+        "figure:5.3.1",
+        "formula:odds_multiplier",
+        "equation:4.1.1"
       ],
       "first_relevant_rank": 1,
       "hit@5": true,
@@ -86,23 +64,47 @@
       "unresolved_expectation": false
     },
     {
-      "id": "dev-calc-1",
-      "set": "dev",
+      "id": "bench-calc",
+      "set": "benchmarks",
       "category": "calculation",
       "expected_ids": [
-        "equation:2.2.1",
-        "text:0053"
+        "formula:house_price",
+        "text:0079"
       ],
       "retrieved_ids": [
-        "text:0053",
-        "equation:2.2.1",
-        "text:0068",
-        "figure:5.3.1",
-        "text:0139",
-        "text:0138",
-        "text:0151",
-        "text:0136",
-        "formula:classification_metrics"
+        "formula:house_price",
+        "table:1.2.1",
+        "text:0098",
+        "text:0079",
+        "text:0220",
+        "text:0112",
+        "text:0013",
+        "figure:7.1.1",
+        "equation:3.1.1",
+        "formula:odds_multiplier"
+      ],
+      "first_relevant_rank": 1,
+      "hit@5": true,
+      "reciprocal_rank": 1.0,
+      "unresolved_expectation": false
+    },
+    {
+      "id": "bench-premise",
+      "set": "benchmarks",
+      "category": "text",
+      "expected_ids": [
+        "table:3.5.1",
+        "text:0090"
+      ],
+      "retrieved_ids": [
+        "table:3.5.1",
+        "text:0090",
+        "text:0091",
+        "text:0097",
+        "text:0092",
+        "text:0104",
+        "text:0073",
+        "text:0106"
       ],
       "first_relevant_rank": 1,
       "hit@5": true,
@@ -571,93 +573,91 @@
       "unresolved_expectation": false
     },
     {
-      "id": "bench-table",
-      "set": "benchmarks",
-      "category": "table",
-      "expected_ids": [
-        "table:A.1.1"
-      ],
-      "retrieved_ids": [
-        "table:A.1.1",
-        "table:6.2.1",
-        "text:0215",
-        "text:0015",
-        "text:0016",
-        "text:0180",
-        "table:2.3.1",
-        "text:0259"
-      ],
-      "first_relevant_rank": 1,
-      "hit@5": true,
-      "reciprocal_rank": 1.0,
-      "unresolved_expectation": false
-    },
-    {
-      "id": "bench-figure",
-      "set": "benchmarks",
-      "category": "figure",
-      "expected_ids": [
-        "figure:7.1.1"
-      ],
-      "retrieved_ids": [
-        "figure:7.1.1",
-        "text:0112",
-        "text:0162",
-        "table:A.1.1",
-        "figure:7.1.2",
-        "figure:4.1.1",
-        "text:0179",
-        "figure:5.3.1",
-        "formula:odds_multiplier",
-        "equation:4.1.1"
-      ],
-      "first_relevant_rank": 1,
-      "hit@5": true,
-      "reciprocal_rank": 1.0,
-      "unresolved_expectation": false
-    },
-    {
-      "id": "bench-calc",
-      "set": "benchmarks",
-      "category": "calculation",
-      "expected_ids": [
-        "formula:house_price",
-        "text:0079"
-      ],
-      "retrieved_ids": [
-        "formula:house_price",
-        "table:1.2.1",
-        "text:0098",
-        "text:0079",
-        "text:0220",
-        "text:0112",
-        "text:0013",
-        "figure:7.1.1",
-        "equation:3.1.1",
-        "formula:odds_multiplier"
-      ],
-      "first_relevant_rank": 1,
-      "hit@5": true,
-      "reciprocal_rank": 1.0,
-      "unresolved_expectation": false
-    },
-    {
-      "id": "bench-premise",
-      "set": "benchmarks",
+      "id": "dev-text-1",
+      "set": "dev",
       "category": "text",
       "expected_ids": [
-        "table:3.5.1",
-        "text:0090"
+        "text:0033",
+        "text:0034"
       ],
       "retrieved_ids": [
-        "table:3.5.1",
-        "text:0090",
-        "text:0091",
-        "text:0097",
-        "text:0092",
-        "text:0104",
-        "text:0073",
-        "text:0106"
+        "text:0033",
+        "text:0034",
+        "text:0040",
+        "text:0145",
+        "text:0159",
+        "text:0045",
+        "text:0066",
+        "text:0146"
+      ],
+      "first_relevant_rank": 1,
+      "hit@5": true,
+      "reciprocal_rank": 1.0,
+      "unresolved_expectation": false
+    },
+    {
+      "id": "dev-table-1",
+      "set": "dev",
+      "category": "table",
+      "expected_ids": [
+        "table:2.3.1"
+      ],
+      "retrieved_ids": [
+        "table:2.3.1",
+        "text:0004",
+        "text:0041",
+        "text:0228",
+        "text:0065",
+        "text:0067",
+        "text:0269",
+        "text:0007"
+      ],
+      "first_relevant_rank": 1,
+      "hit@5": true,
+      "reciprocal_rank": 1.0,
+      "unresolved_expectation": false
+    },
+    {
+      "id": "dev-figure-1",
+      "set": "dev",
+      "category": "figure",
+      "expected_ids": [
+        "figure:3.3.1"
+      ],
+      "retrieved_ids": [
+        "figure:3.3.1",
+        "text:0082",
+        "table:7.3.1",
+        "text:0096",
+        "text:0085",
+        "figure:7.1.2",
+        "table:5.5.1",
+        "text:0003",
+        "figure:6.1.1"
+      ],
+      "first_relevant_rank": 1,
+      "hit@5": true,
+      "reciprocal_rank": 1.0,
+      "unresolved_expectation": false
+    },
+    {
+      "id": "dev-calc-1",
+      "set": "dev",
+      "category": "calculation",
+      "expected_ids": [
+        "equation:2.2.1",
+        "text:0053"
+      ],
+      "retrieved_ids": [
+        "text:0053",
+        "equation:2.2.1",
+        "text:0068",
+        "figure:5.3.1",
+        "text:0139",
+        "text:0138",
+        "text:0151",
+        "text:0136",
+        "formula:classification_metrics"
       ],
       "first_relevant_rank": 1,
       "hit@5": true,

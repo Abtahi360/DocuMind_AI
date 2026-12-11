@@ -112,17 +112,47 @@ def retrieval_metrics(questions: list[dict], retriever, kb, k: int = 5) -> tuple
     return rows, summary
 
 
+QUOTA_WAIT_LIMIT_S = 90.0  # longest wait for a per-minute quota before asking again
+QUOTA_ATTEMPTS = 3
+
+
+def _ask(client, question: str) -> tuple[int, dict, str | None, float | None]:
+    try:
+        response = client.post("/ask", json={"question": question})
+        body = response.json()
+        retry_after = response.headers.get("Retry-After")
+        return response.status_code, body, response.headers.get("X-LLM-Error"), float(retry_after) if retry_after else None
+    except Exception as exc:  # noqa: BLE001
+        return 0, {"error": repr(exc)}, None, None
+
+
 def run_answers(questions: list[dict], client, traces: list, sleep_s: float) -> list[dict]:
+    """Ask every question through the API.
+
+    A per-minute quota error (503 with X-LLM-Error: quota_rate) is waited out and
+    the question asked again. A per-day quota error stops the run: the remaining
+    questions are recorded as ``not_run_quota`` instead of being scored as wrong.
+    """
     results = []
+    daily_quota_hit = False
     for q in questions:
         traces.clear()
         started = time.perf_counter()
-        try:
-            response = client.post("/ask", json={"question": q["question"]})
-            status = response.status_code
-            body = response.json()
-        except Exception as exc:  # noqa: BLE001
-            status, body = 0, {"error": repr(exc)}
+        llm_error = None
+        if daily_quota_hit:
+            status, body, llm_error = 0, {"detail": "not run: daily LLM quota exhausted earlier in this run"}, "not_run_quota"
+        else:
+            for attempt in range(1, QUOTA_ATTEMPTS + 1):
+                status, body, llm_error, retry_after = _ask(client, q["question"])
+                if status == 503 and llm_error == "quota_rate" and attempt < QUOTA_ATTEMPTS:
+                    wait = min(retry_after or 30.0, QUOTA_WAIT_LIMIT_S) + 1
+                    print(f"[{q['id']}] rate-limited; waiting {wait:.0f}s (attempt {attempt})")
+                    time.sleep(wait)
+                    traces.clear()
+                    continue
+                break
+            if status == 503 and llm_error == "quota_daily":
+                daily_quota_hit = True
         latency = time.perf_counter() - started
         answer = body.get("answer", "") if status == 200 else ""
         sources = body.get("sources", []) if status == 200 else []
@@ -140,13 +170,16 @@ def run_answers(questions: list[dict], client, traces: list, sleep_s: float) -> 
                 "answer": answer,
                 "sources": sources,
                 "error": None if status == 200 else body,
+                "llm_unavailable": llm_error is not None and status != 200,
+                "llm_error": llm_error if status != 200 else None,
                 "latency_s": round(latency, 2),
                 **graded,
                 "trace": trace,
             }
         )
-        print(f"[{q['id']}] http={status} correct={graded['correct']} cited={graded['citation_hit']} ({latency:.1f}s)")
-        time.sleep(sleep_s)
+        print(f"[{q['id']}] http={status} llm_error={llm_error} correct={graded['correct']} cited={graded['citation_hit']} ({latency:.1f}s)")
+        if not daily_quota_hit:
+            time.sleep(sleep_s)
     return results
 
 
@@ -161,10 +194,14 @@ def summarise(results: list[dict]) -> dict:
         abst_pred = [r for r in rs if r["abstained"]]
         abst_true = [r for r in rs if r["expect_abstain"]]
         precisions = [r["source_precision"] for r in rs if r.get("source_precision") is not None]
+        answered = [r for r in rs if r["http_status"] == 200]
         out[name] = {
             "questions": len(rs),
+            "answered_http_200": len(answered),
+            "llm_quota_blocked": sum(1 for r in rs if (r.get("llm_error") or "").startswith(("quota", "not_run"))),
             "correct": sum(r["correct"] for r in rs),
             "accuracy": round(sum(r["correct"] for r in rs) / len(rs), 3),
+            "accuracy_on_answered": round(sum(r["correct"] for r in answered) / len(answered), 3) if answered else None,
             "by_category": {c: f"{sum(r['correct'] for r in v)}/{len(v)}" for c, v in sorted(by_cat.items())},
             "citation_accuracy": round(sum(r["citation_hit"] for r in answered_expected) / len(answered_expected), 3) if answered_expected else None,
             "mean_source_page_precision": round(statistics.mean(precisions), 3) if precisions else None,
@@ -224,6 +261,11 @@ def main(argv: list[str] | None = None) -> int:
     with TestClient(create_app(state=state)) as client:
         results = run_answers(questions, client, traces, args.sleep)
     summary = summarise(results)
+    unavailable = [r["id"] for r in results if r["llm_unavailable"]]
+    summary["_status"] = {
+        "status": "complete" if not unavailable else "incomplete_llm_unavailable",
+        "llm_unavailable_questions": unavailable,
+    }
     summary["_meta"] = {"llm_model": state.llm_model, "embedding_model": state.kb.manifest["embedding"]["model"], "retrieval": rsummary}
     (out / "answers.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "answers_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")

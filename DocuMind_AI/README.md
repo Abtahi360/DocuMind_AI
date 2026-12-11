@@ -96,6 +96,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 | Answer, or the abstain response | 200 |
 | Empty, blank, missing or over-long question; malformed JSON | 422 |
 | LLM not configured, or the LLM call failed after its retry | 503 |
+| Gemini usage quota exhausted | 503 with `Retry-After` and `X-LLM-Error: quota_rate` or `quota_daily` |
 
 ```bash
 curl -s -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \

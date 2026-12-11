@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import math
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -13,7 +14,7 @@ from .calculators import FormulaRegistry
 from .config import Settings
 from .figure_evaluator import FigureEvaluator
 from .knowledge import ArtifactError, KnowledgeBase
-from .llm import LLMError, make_provider
+from .llm import LLMError, RateLimitError, make_provider
 from .reasoning import Answerer
 from .retrieval import HybridRetriever
 from .schemas import AskRequest, AskResponse
@@ -96,6 +97,14 @@ def create_app(settings: Settings | None = None, provider=None, state: ServiceSt
             raise HTTPException(status_code=503, detail="LLM is not configured: set GEMINI_API_KEY and restart.")
         try:
             response, trace = await run_in_threadpool(service.answerer.answer, body.question)
+        except RateLimitError as exc:
+            log.error("LLM quota exhausted: %s", exc)
+            retry_after = 3600 if exc.daily else int(math.ceil(exc.retry_after_s or 60))
+            raise HTTPException(
+                status_code=503,
+                detail="The language model's usage quota is exhausted. Please retry later.",
+                headers={"Retry-After": str(retry_after), "X-LLM-Error": "quota_daily" if exc.daily else "quota_rate"},
+            ) from exc
         except LLMError as exc:
             log.error("LLM failure: %s", exc)
             raise HTTPException(status_code=503, detail="The language model is temporarily unavailable. Please retry.") from exc
